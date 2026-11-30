@@ -205,6 +205,68 @@ class RetailKnowledgeBase:
             })
         return results
 
+    def keyword_search(self, query: str, top_k: int = 5) -> list[dict]:
+        if not query.strip():
+            raise ValueError("Search query cannot be empty")
+        if top_k <= 0:
+            raise ValueError("top_k must be greater than zero")
+        if not self.metadata_path.exists():
+            raise FileNotFoundError("Knowledge base is missing. Build it first with --build.")
+
+        chunks = json.loads(self.metadata_path.read_text(encoding="utf-8"))
+        query_words = [word.lower() for word in query.split() if word.strip()]
+        if not query_words:
+            return []
+
+        scored = []
+        for chunk in chunks:
+            text_lower = chunk["text"].lower()
+            matches = sum(1 for word in query_words if word in text_lower)
+            if matches > 0:
+                score = matches / len(query_words)
+                scored.append({
+                    "score": float(score),
+                    "text": chunk["text"],
+                    "metadata": chunk["metadata"],
+                })
+
+        scored.sort(key=lambda item: item["score"], reverse=True)
+        return scored[:top_k]
+
+    def hybrid_search(
+        self,
+        query: str,
+        top_k: int = 5,
+        vector_weight: float = 0.6,
+        keyword_weight: float = 0.4,
+    ) -> list[dict]:
+        vector_results = self.search(query, top_k=top_k * 2)
+        keyword_results = self.keyword_search(query, top_k=top_k * 2)
+
+        merged = {}
+        for item in vector_results:
+            key = (item["metadata"].get("source", ""), item["text"])
+            merged[key] = {
+                "score": vector_weight * item["score"],
+                "text": item["text"],
+                "metadata": item["metadata"],
+            }
+
+        for item in keyword_results:
+            key = (item["metadata"].get("source", ""), item["text"])
+            if key in merged:
+                merged[key]["score"] += keyword_weight * item["score"]
+            else:
+                merged[key] = {
+                    "score": keyword_weight * item["score"],
+                    "text": item["text"],
+                    "metadata": item["metadata"],
+                }
+
+        results = list(merged.values())
+        results.sort(key=lambda item: item["score"], reverse=True)
+        return results[:top_k]
+
 
 def main():
     parser = argparse.ArgumentParser(description="Build and search the RetailMind knowledge base")

@@ -1,4 +1,4 @@
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
@@ -27,7 +27,7 @@ NO_CONTEXT_ANSWER = (
 )
 
 
-def format_passages(passages: List[Dict[str, Any]]) -> str:
+def format_passages(passages: list[dict[str, Any]]) -> str:
     lines = []
     for index, passage in enumerate(passages, start=1):
         source = passage.get("metadata", {}).get("source", "unknown")
@@ -37,7 +37,7 @@ def format_passages(passages: List[Dict[str, Any]]) -> str:
     return "\n\n".join(lines)
 
 
-def format_product_note(product_metadata: Optional[Dict[str, Any]]) -> str:
+def format_product_note(product_metadata: dict[str, Any] | None) -> str:
     if not product_metadata:
         return ""
     name = product_metadata.get("productDisplayName", "Unknown")
@@ -49,16 +49,26 @@ def format_product_note(product_metadata: Optional[Dict[str, Any]]) -> str:
 class RAGAssistant:
     def __init__(
         self,
-        knowledge_base: Optional[RetailKnowledgeBase] = None,
-        llm_client: Optional[LLMClient] = None,
+        knowledge_base: RetailKnowledgeBase | None = None,
+        llm_client: LLMClient | None = None,
         top_k: int = 4,
         min_score: float = 0.2,
+        use_hybrid: bool = True,
+        use_reranker: bool = True,
+        reranker_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2",
+        candidate_k: int = 8,
+        reranker: Any = None,
     ):
         self.knowledge_base = knowledge_base or RetailKnowledgeBase()
         self.llm_client = llm_client or LLMClient()
         self.top_k = top_k
         self.min_score = min_score
-        self.history: List[Dict[str, str]] = []
+        self.use_hybrid = use_hybrid
+        self.use_reranker = use_reranker
+        self.reranker_model = reranker_model
+        self.candidate_k = candidate_k
+        self.reranker = reranker
+        self.history: list[dict[str, str]] = []
         self.prompt = ChatPromptTemplate.from_messages([
             ("system", RAG_SYSTEM_PROMPT),
             ("human", RAG_USER_TEMPLATE),
@@ -69,6 +79,35 @@ class RAGAssistant:
             | StrOutputParser()
         )
 
+    def _get_reranker(self):
+        if self.reranker is None:
+            try:
+                from sentence_transformers import CrossEncoder
+                self.reranker = CrossEncoder(self.reranker_model)
+            except (ImportError, OSError, RuntimeError):
+                return None
+        return self.reranker
+
+    def rerank(self, question: str, passages: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        if not passages or not self.use_reranker:
+            return passages[: self.top_k]
+
+        model = self._get_reranker()
+        if model is None:
+            return passages[: self.top_k]
+
+        pairs = [(question, item.get("text", "")) for item in passages]
+        scores = model.predict(pairs)
+
+        reranked = []
+        for item, score in zip(passages, scores):
+            updated = dict(item)
+            updated["rerank_score"] = float(score)
+            reranked.append(updated)
+
+        reranked.sort(key=lambda item: item["rerank_score"], reverse=True)
+        return reranked[: self.top_k]
+
     def _call_llm(self, prompt_value: Any) -> str:
         messages = prompt_value.to_messages()
         system_prompt = messages[0].content if len(messages) > 0 else ""
@@ -78,21 +117,26 @@ class RAGAssistant:
     def clear_history(self) -> None:
         self.history = []
 
-    def get_history(self) -> List[Dict[str, str]]:
+    def get_history(self) -> list[dict[str, str]]:
         return list(self.history)
 
-    def retrieve(self, question: str) -> List[Dict[str, Any]]:
+    def retrieve(self, question: str) -> list[dict[str, Any]]:
+        fetch_k = self.candidate_k if self.use_reranker else self.top_k
         try:
-            results = self.knowledge_base.search(question, top_k=self.top_k)
+            if self.use_hybrid and hasattr(self.knowledge_base, "hybrid_search"):
+                results = self.knowledge_base.hybrid_search(question, top_k=fetch_k)
+            else:
+                results = self.knowledge_base.search(question, top_k=fetch_k)
         except FileNotFoundError:
             return []
-        return [item for item in results if item.get("score", 0.0) >= self.min_score]
+        filtered = [item for item in results if item.get("score", 0.0) >= self.min_score]
+        return self.rerank(question, filtered)
 
     def ask(
         self,
         user_message: str,
-        product_metadata: Optional[Dict[str, Any]] = None,
-    ) -> Dict[str, Any]:
+        product_metadata: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
         clean_question = user_message.strip()
         if not clean_question:
             return {
@@ -137,7 +181,7 @@ class RAGAssistant:
     def reply(
         self,
         user_message: str,
-        product_metadata: Optional[Dict[str, Any]] = None,
+        product_metadata: dict[str, Any] | None = None,
     ) -> str:
         return self.ask(user_message=user_message, product_metadata=product_metadata)["answer"]
 

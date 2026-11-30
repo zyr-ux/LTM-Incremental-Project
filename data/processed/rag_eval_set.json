@@ -1,0 +1,32 @@
+[
+  {
+    "question": "How many days do I have to return an unworn item?",
+    "ground_truth": "Customers can return or exchange an unworn, unwashed item with its tags attached within 30 days of delivery.",
+    "expected_source": "returns_and_refunds.md"
+  },
+  {
+    "question": "How long does it take to get a refund after a return is approved?",
+    "ground_truth": "Approved returns are refunded to the original payment method within 3 to 5 business days after inspection.",
+    "expected_source": "returns_and_refunds.md"
+  },
+  {
+    "question": "How much does standard domestic shipping cost and when is it free?",
+    "ground_truth": "Standard domestic shipping takes 3 to 5 business days and costs $4.99, and it is free on orders over $50.",
+    "expected_source": "shipping_and_tracking.md"
+  },
+  {
+    "question": "How fast is express shipping and what is the price?",
+    "ground_truth": "Express shipping takes 1 to 2 business days and costs $12.99.",
+    "expected_source": "shipping_and_tracking.md"
+  },
+  {
+    "question": "How will I know when my order has shipped?",
+    "ground_truth": "A tracking number is emailed once an order ships from the fulfillment center.",
+    "expected_source": "shipping_and_tracking.md"
+  },
+  {
+    "question": "What should I do if my item arrives damaged?",
+    "ground_truth": "If an item arrives damaged, report the issue within 48 hours for an instant replacement or a full refund.",
+    "expected_source": "damaged_items.md"
+  }
+]
