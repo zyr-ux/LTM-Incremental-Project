@@ -1,5 +1,6 @@
 from typing import Any, Dict, List, Optional
 from src.rag_assistant import RAGAssistant
+from src.retail_agent import RetailToolAgent
 from src.review_summarizer import ReviewSummarizer
 from src.llm_client import LLMClient
 from src.tts_voice import VoiceSynthesizer
@@ -11,10 +12,12 @@ class RetailAssistantModule:
         summarizer: Optional[ReviewSummarizer] = None,
         tts: Optional[VoiceSynthesizer] = None,
         chatbot: Optional[RAGAssistant] = None,
+        agent: Optional[RetailToolAgent] = None,
     ):
         self.llm_client = llm_client or LLMClient()
         self.summarizer = summarizer or ReviewSummarizer()
         self.chatbot = chatbot or RAGAssistant(llm_client=self.llm_client)
+        self.agent = agent or RetailToolAgent(rag_assistant=self.chatbot, llm_client=self.llm_client)
         self.tts = tts or VoiceSynthesizer()
 
     def summarize_reviews(self, product_name: str, reviews: List[str]) -> Dict:
@@ -30,14 +33,16 @@ class RetailAssistantModule:
         with_voice: bool = False,
         audio_output_path: Optional[str] = None,
     ) -> Dict[str, Any]:
-        rag_result = self.chatbot.ask(user_message=user_message, product_metadata=product_metadata)
-        response = rag_result["answer"]
+        agent_result = self.agent.run(user_message=user_message, product_metadata=product_metadata)
+        response = agent_result["answer"]
         result: Dict[str, Any] = {
             "user_message": user_message,
             "response": response,
-            "sources": rag_result["sources"],
-            "passages": rag_result["passages"],
-            "grounded": rag_result["grounded"],
+            "tool_calls": agent_result["tool_calls"],
+            "used_rag": agent_result["used_rag"],
+            "sources": agent_result["sources"],
+            "passages": agent_result["passages"],
+            "grounded": agent_result["grounded"],
             "conversation_turns": len(self.chatbot.history) // 2,
         }
         if with_voice:

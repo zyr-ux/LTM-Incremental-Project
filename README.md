@@ -99,6 +99,14 @@ RetailMind AI is an end-to-end retail AI platform built incrementally across 35 
 - **Anti-Hallucination & Citations**: The prompt instructs the LLM to answer only from retrieved context, cite `[source]` filenames, and return a safe fallback when no relevant passages are found.
 - **Staff Verification & Integration**: Replaces the Day-14 ungrounded `SupportChatbot` inside `src/assistant_service.py` (`RetailAssistantModule.chat`), returning `sources`, `passages`, and `grounded` alongside `response`.
 
+### 13. AI Agents — Tool Use (Day 21)
+- **Dataset**: Online Retail II transactions (orders & inventory) exposed via `src/retail_tools.py` (with built-in sample records and `load_retail_data` / `set_retail_data` for CSV/DataFrame loading).
+- **Core Libraries**: `langchain-core`, `pandas`, `httpx`
+- **Order & Inventory Tools**: `check_order_status` and `check_inventory` decorated with `@tool` in `src/retail_tools.py`, with clear descriptions and graceful handling when no matching record is found.
+- **Tool-Using Agent**: `src/retail_agent.py` (`RetailToolAgent`) supports OpenAI function-calling (`convert_to_openai_tool`), multi-tool queries, and an offline tool-routing fallback.
+- **RAG + Action Integration**: Wired into `src/assistant_service.py` (`RetailAssistantModule.chat`), so the assistant can execute order/inventory lookups and fall back to `RAGAssistant` for policy/knowledge-base questions.
+- **Tests**: `tests/test_retail_agent.py` (8 tests covering single-tool, multi-tool, missing results, RAG fallback, and service integration).
+
 ---
 
 ## 🏗 Repository Structure
@@ -205,7 +213,9 @@ LTM Incremental Project/
 │   ├── product_variations.py
 │   ├── promo_video_generator.py
 │   ├── tts_voice.py
-│   └── multimodal_search.py
+│   ├── multimodal_search.py
+│   ├── retail_tools.py
+│   └── retail_agent.py
 ├── tests/
 │   ├── test_assistant_service.py
 │   ├── test_catalog_segmenter.py
@@ -214,6 +224,7 @@ LTM Incremental Project/
 │   ├── test_marketing_service.py
 │   ├── test_multimodal_and_tts.py
 │   ├── test_product_variations.py
+│   ├── test_retail_agent.py
 │   ├── test_review_service.py
 │   └── test_text_service.py
 ├── pytest.ini
