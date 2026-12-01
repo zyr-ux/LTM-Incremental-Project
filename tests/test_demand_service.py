@@ -1,5 +1,7 @@
 import json
 from pathlib import Path
+import sys
+import types
 import joblib
 import numpy as np
 import pytest
@@ -14,9 +16,6 @@ class _FakeSeq2SeqModel:
 
 
 def test_demand_service_multi_step_and_single_step(monkeypatch):
-    import sys
-    import types
-
     dummy_seq2seq = types.ModuleType("src.demand_forecast_seq2seq")
     setattr(dummy_seq2seq, "Seq2SeqAttentionModel", object)
     setattr(dummy_seq2seq, "BahdanauAttention", object)
@@ -44,9 +43,6 @@ def test_demand_service_multi_step_and_single_step(monkeypatch):
 
 
 def test_demand_service_short_window_raises(monkeypatch):
-    import sys
-    import types
-
     dummy_seq2seq = types.ModuleType("src.demand_forecast_seq2seq")
     setattr(dummy_seq2seq, "Seq2SeqAttentionModel", object)
     setattr(dummy_seq2seq, "BahdanauAttention", object)

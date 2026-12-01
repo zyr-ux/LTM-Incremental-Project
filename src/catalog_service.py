@@ -2,6 +2,7 @@ import sys
 from pathlib import Path
 import json
 from typing import Any, Dict, List, Optional
+import keras
 import numpy as np
 from PIL import Image
 from src.multimodal_search import MultimodalCatalogSearch
@@ -18,7 +19,6 @@ _classes = None
 def get_model_and_classes():
     global _model, _classes
     if _model is None:
-        import keras
         _model = keras.models.load_model(MODEL_PATH)
     if _classes is None:
         with open(METADATA_PATH, "r") as f:

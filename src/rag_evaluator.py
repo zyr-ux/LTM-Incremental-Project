@@ -2,6 +2,10 @@ import json
 from pathlib import Path
 from typing import Any
 
+from datasets import Dataset
+from ragas import evaluate
+from ragas.metrics import answer_relevancy, faithfulness
+
 from src.rag_assistant import RAGAssistant
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -60,10 +64,6 @@ def collect_rag_outputs(
 
 
 def evaluate_with_ragas(records: dict[str, list[Any]]) -> dict[str, float]:
-    from datasets import Dataset
-    from ragas import evaluate
-    from ragas.metrics import answer_relevancy, faithfulness
-
     dataset = Dataset.from_dict(records)
     result: Any = evaluate(dataset, metrics=[faithfulness, answer_relevancy])
     return {

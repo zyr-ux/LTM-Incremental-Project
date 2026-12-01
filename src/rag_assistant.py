@@ -3,6 +3,7 @@ from typing import Any
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnableLambda
+from sentence_transformers import CrossEncoder
 
 from src.knowledge_base import RetailKnowledgeBase
 from src.llm_client import LLMClient
@@ -82,7 +83,6 @@ class RAGAssistant:
     def _get_reranker(self):
         if self.reranker is None:
             try:
-                from sentence_transformers import CrossEncoder
                 self.reranker = CrossEncoder(self.reranker_model)
             except (ImportError, OSError, RuntimeError):
                 return None

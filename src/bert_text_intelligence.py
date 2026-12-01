@@ -1,9 +1,11 @@
 import json
 from pathlib import Path
 from typing import Any, Dict, List, Sequence, Tuple
+import joblib
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix, f1_score
 from sklearn.model_selection import train_test_split
@@ -169,7 +171,6 @@ def main():
     print("Loading review sentiment dataset...")
     train_rev, test_rev, train_rev_y, test_rev_y = load_reviews_dataset(sample_size=2000)
 
-    from sklearn.feature_extraction.text import TfidfVectorizer
     tfidf = TfidfVectorizer(max_features=5000, ngram_range=(1, 2))
     train_rev_tfidf = tfidf.fit_transform(train_rev)
     test_rev_tfidf = tfidf.transform(test_rev)
@@ -208,7 +209,6 @@ def main():
 
     models_dir = Path("models")
     models_dir.mkdir(parents=True, exist_ok=True)
-    import joblib
     joblib.dump(bert_sentiment_head, models_dir / "bert_sentiment_head_v13.joblib")
     joblib.dump(bert_ticket_head, models_dir / "bert_ticket_head_v13.joblib")
 

@@ -2,6 +2,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 from src.assistant_service import RetailAssistantModule
+import src.catalog_service as cs
 from src.catalog_service import search_catalog_by_image, search_catalog_by_text
 from src.multimodal_search import MultimodalCatalogSearch
 from src.tts_voice import VoiceSynthesizer
@@ -100,8 +101,6 @@ def test_multimodal_search_text_and_image():
 
 
 def test_catalog_service_multimodal_helpers():
-    import src.catalog_service as cs
-
     mock_searcher = MultimodalCatalogSearch(use_mock=True)
     blue_img = Image.new("RGB", (64, 64), color=(20, 60, 200))
     mock_searcher.build_index(

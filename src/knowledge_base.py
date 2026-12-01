@@ -3,6 +3,10 @@ import csv
 import json
 from pathlib import Path
 
+import faiss
+import numpy as np
+from sentence_transformers import SentenceTransformer
+
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_CATALOG_PATH = ROOT_DIR / "data" / "raw" / "fashion_products" / "styles.csv"
 DEFAULT_POLICIES_DIR = ROOT_DIR / "data" / "raw" / "policies"
@@ -110,12 +114,6 @@ class RetailKnowledgeBase:
 
     def _get_model(self):
         if self.model is None:
-            try:
-                from sentence_transformers import SentenceTransformer
-            except ImportError as error:
-                raise ImportError(
-                    "Install the Day 18 dependencies with: pip install -r requirements.txt"
-                ) from error
             self.model = SentenceTransformer(self.model_name)
         return self.model
 
@@ -144,14 +142,6 @@ class RetailKnowledgeBase:
         if not chunks:
             raise ValueError("The source documents did not contain any text to index")
 
-        try:
-            import faiss
-            import numpy as np
-        except ImportError as error:
-            raise ImportError(
-                "Install the Day 18 dependencies with: pip install -r requirements.txt"
-            ) from error
-
         texts = [chunk["text"] for chunk in chunks]
         embeddings = self._get_model().encode(
             texts,
@@ -178,14 +168,6 @@ class RetailKnowledgeBase:
             raise ValueError("top_k must be greater than zero")
         if not self.index_path.exists() or not self.metadata_path.exists():
             raise FileNotFoundError("Knowledge base is missing. Build it first with --build.")
-
-        try:
-            import faiss
-            import numpy as np
-        except ImportError as error:
-            raise ImportError(
-                "Install the Day 18 dependencies with: pip install -r requirements.txt"
-            ) from error
 
         index = faiss.read_index(str(self.index_path))
         chunks = json.loads(self.metadata_path.read_text(encoding="utf-8"))
