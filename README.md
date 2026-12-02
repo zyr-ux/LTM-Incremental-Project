@@ -107,131 +107,12 @@ RetailMind AI is an end-to-end retail AI platform built incrementally across 35 
 - **RAG + Action Integration**: Wired into `src/assistant_service.py` (`RetailAssistantModule.chat`), so the assistant can execute order/inventory lookups and fall back to `RAGAssistant` for policy/knowledge-base questions.
 - **Tests**: `tests/test_retail_agent.py` (8 tests covering single-tool, multi-tool, missing results, RAG fallback, and service integration).
 
----
-
-## 🏗 Repository Structure
-
-```text
-LTM Incremental Project/
-├── data/
-│   ├── processed/
-│   │   ├── telco_churn_clean.csv
-│   │   ├── reviews_sentiment_sample.parquet
-│   │   ├── marketing_prompt_library.json
-│   │   └── marketing_assets/
-│   │       ├── activewear_launch_04.png
-│   │       ├── campaign_sample_promo.mp4
-│   │       ├── luxury_accessories_02.png
-│   │       ├── street_denim_03.png
-│   │       └── summer_apparel_01.png
-│   └── raw/
-├── docs/
-│   ├── policies/
-│   ├── demand_attention_weights.png
-│   ├── demand_forecast_evaluation.png
-│   ├── demand_seq2seq_evaluation.png
-│   └── devlogs/
-│       ├── DAY_01_DEVLOG.md
-│       ├── DAY_02_DEVLOG.md
-│       ├── DAY_03_DEVLOG.md
-│       ├── DAY_04_DEVLOG.md
-│       ├── DAY_05_DEVLOG.md
-│       ├── DAY_06_DEVLOG.md
-│       ├── DAY_07_DEVLOG.md
-│       ├── DAY_08_DEVLOG.md
-│       ├── DAY_09_DEVLOG.md
-│       ├── DAY_10_DEVLOG.md
-│       ├── DAY_11_DEVLOG.md
-│       ├── DAY_12_DEVLOG.md
-│       ├── DAY_13_DEVLOG.md
-│       ├── DAY_14_DEVLOG.md
-│       ├── DAY_15_DEVLOG.md
-│       ├── DAY_16_DEVLOG.md
-│       ├── DAY_17_DEVLOG.md
-│       └── INDEX.md
-├── models/
-│   ├── ann_preprocessor_v5.joblib
-│   ├── bert_sentiment_head_v13.joblib
-│   ├── bert_ticket_head_v13.joblib
-│   ├── churn_ann_v5.keras
-│   ├── churn_pipeline_baseline.joblib
-│   ├── churn_pipeline_champion.joblib
-│   ├── churn_v3.joblib
-│   ├── churn_v4.joblib
-│   ├── day11_augmentation_metrics.json
-│   ├── demand_lstm_v9.keras
-│   ├── demand_scaler_metadata_v9.json
-│   ├── demand_scaler_v10.joblib
-│   ├── demand_scaler_v9.joblib
-│   ├── demand_seq2seq_attention_v10.keras
-│   ├── demand_seq2seq_metadata_v10.json
-│   ├── product_catalog_classes_v6.json
-│   ├── product_catalog_classes_v7.json
-│   ├── product_catalog_cnn_augmented_v11.keras
-│   ├── product_catalog_cnn_v6.keras
-│   ├── product_catalog_transfer_v7.keras
-│   ├── sentiment_classifier_v12.joblib
-│   ├── sentiment_metadata_v12.json
-│   ├── text_intelligence_metadata_v13.json
-│   ├── tfidf_vectorizer_v12.joblib
-│   ├── vae_decoder_personal_care.keras
-│   ├── vae_encoder_personal_care.keras
-│   └── yolov8n.pt
-├── notebooks/
-├── src/
-│   ├── __init__.py
-│   ├── preprocessing.py
-│   ├── pipeline.py
-│   ├── compare_models.py
-│   ├── tune_and_diagnose.py
-│   ├── feature_engineering_and_ensembles.py
-│   ├── service.py
-│   ├── mnist_demo.py
-│   ├── ann_churn_model.py
-│   ├── fashion_mnist_cnn.py
-│   ├── catalog_cnn.py
-│   ├── catalog_service.py
-│   ├── transfer_classifier.py
-│   ├── catalog_detector.py
-│   ├── catalog_segmenter.py
-│   ├── catalog_explainability.py
-│   ├── vision_module.py
-│   ├── demand_forecast_lstm.py
-│   ├── demand_forecast_seq2seq.py
-│   ├── demand_service.py
-│   ├── generative_augmentation.py
-│   ├── review_sentiment_pipeline.py
-│   ├── review_service.py
-│   ├── bert_text_intelligence.py
-│   ├── text_service.py
-│   ├── llm_client.py
-│   ├── review_summarizer.py
-│   ├── support_chatbot.py
-│   ├── assistant_service.py
-│   ├── marketing_diffusion.py
-│   ├── marketing_service.py
-│   ├── product_variations.py
-│   ├── promo_video_generator.py
-│   ├── tts_voice.py
-│   ├── multimodal_search.py
-│   ├── retail_tools.py
-│   └── retail_agent.py
-├── tests/
-│   ├── test_assistant_service.py
-│   ├── test_catalog_segmenter.py
-│   ├── test_churn_service.py
-│   ├── test_demand_service.py
-│   ├── test_marketing_service.py
-│   ├── test_multimodal_and_tts.py
-│   ├── test_product_variations.py
-│   ├── test_retail_agent.py
-│   ├── test_review_service.py
-│   └── test_text_service.py
-├── pytest.ini
-├── .gitignore
-├── requirements.txt
-└── README.md
-```
+### 14. Multi-Agent Orchestration (Day 22)
+- **Core Libraries**: `langgraph`, `langchain-core`
+- **Supervisor + Specialised Agents**: `src/multi_agent_orchestrator.py` (`MultiAgentOrchestrator`) models the workflow as a `StateGraph(AgentState)` with a `supervisor` router, `order_agent` (`check_order_status`), `inventory_agent` (`check_inventory`), `support_agent` (`RAGAssistant`), and `finalize` node.
+- **Shared State & Hand-Offs**: Agents pass `needed_agents`, `completed_agents`, `agent_outputs`, `tool_calls`, and RAG grounding metadata through `AgentState`, handing back to `supervisor` until all required agents complete.
+- **Service Integration**: Wired into `src/assistant_service.py` (`RetailAssistantModule.chat`), surfacing `agents_used` alongside `tool_calls` and `used_rag`.
+- **Tests**: `tests/test_multi_agent_orchestrator.py` (4 tests covering single-agent routes and end-to-end multi-agent hand-offs).
 
 ---
 
@@ -332,27 +213,31 @@ Browse all daily logs in the [Devlogs Index](docs/devlogs/INDEX.md).
 
 ### 1. Environment Setup
 
-Create and activate a virtual environment, then install dependencies:
+Clone the repository, install `uv` following the [official uv installation guide](https://docs.astral.sh/uv/getting-started/installation/), and sync the environment:
 
 ```bash
-# Windows (PowerShell)
-python -m venv venv
-.\venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-
-# macOS / Linux
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
+git clone https://github.com/zyr-ux/LTM-Incremental-Project.git
+cd LTM-Incremental-Project
+uv sync
 ```
 
 ### 2. Running Modules
 
-All training pipelines and inference services live under `src/` and can be executed directly. For eg. :
+All training pipelines and inference services live under `src/` and can be executed with `uv run`:
 
 ```bash
-python src/feature_engineering_and_ensembles.py  # Churn tabular champion (XGBoost)
-python src/transfer_classifier.py                # Catalog vision champion (MobileNetV2)
-python src/demand_forecast_lstm.py               # Demand forecast champion (LSTM)
-python src/generative_augmentation.py            # Generative VAE synthetic augmentation & fairness benchmark
+uv run python src/feature_engineering_and_ensembles.py
+uv run python src/transfer_classifier.py
+uv run python src/demand_forecast_lstm.py
+uv run python src/generative_augmentation.py
+```
+
+### 3. Testing & Code Quality
+
+Run tests, linting, and type checks using `uv`:
+
+```bash
+uv run pytest
+uv run ruff check src/ tests/
+uv run ty check src/
 ```

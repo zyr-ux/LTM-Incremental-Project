@@ -23,3 +23,4 @@ This index stores references and links to all per-day developer logs across the 
 - [Day 17](DAY_17_DEVLOG.md) $\rightarrow$ TTS Voice & Multimodal Search: Hugging Face TTS voice support replies, CLIP image+text catalog embeddings, search-by-text/image, and assistant/catalog integration
 - [Day 18](DAY_18_DEVLOG.md) $\rightarrow$ RAG foundations: product and policy chunking, sentence-transformer embeddings, and persistent FAISS semantic search
 - [Day 21](DAY_21_DEVLOG.md) $\rightarrow$ AI Agents: Tool Use for order status and inventory lookups, multi-tool routing, and RAG assistant integration
+- [Day 22](DAY_22_DEVLOG.md) $\rightarrow$ Multi-Agent Orchestration: LangGraph supervisor + specialised order, inventory, and support agents with shared state and hand-offs
