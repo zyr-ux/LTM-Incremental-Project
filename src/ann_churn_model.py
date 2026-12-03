@@ -1,19 +1,25 @@
+import os
 import sys
 from pathlib import Path
-import os
+
 import joblib
-import numpy as np
-import pandas as pd
-import tensorflow as tf
 import keras
+import numpy as np
+import tensorflow as tf
 from keras import layers
-from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, roc_auc_score
+from sklearn.metrics import (
+    accuracy_score,
+    f1_score,
+    precision_score,
+    recall_score,
+    roc_auc_score,
+)
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
-from src.preprocessing import get_train_test_data, get_preprocessor, BASE_DIR
+from src.preprocessing import BASE_DIR, get_preprocessor, get_train_test_data
 
 os.environ["TF_CPP_MIN_LOG_LEVEL"] = "2"
 tf.random.set_seed(42)

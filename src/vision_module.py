@@ -1,13 +1,14 @@
-from pathlib import Path
 import json
-from typing import Any, Dict
+from pathlib import Path
+from typing import Any
+
+import keras
 import numpy as np
 from PIL import Image
-import keras
 
 from src.catalog_detector import detect_catalog_objects
-from src.catalog_segmenter import segment_product, composite_on_background
 from src.catalog_explainability import generate_gradcam, overlay_gradcam
+from src.catalog_segmenter import composite_on_background, segment_product
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 MODEL_PATH = ROOT_DIR / "models" / "product_catalog_transfer_v7.keras"
@@ -25,7 +26,7 @@ def get_classifier():
             _classes = {int(k): v for k, v in json.load(f).items()}
     return _classifier, _classes
 
-def classify_product(image_input) -> Dict[str, Any]:
+def classify_product(image_input) -> dict[str, Any]:
     classifier, classes = get_classifier()
 
     if isinstance(image_input, (str, Path)):
@@ -51,7 +52,7 @@ def classify_product(image_input) -> Dict[str, Any]:
     }
 
 # Unified CV pipeline combining classification, detection, segmentation, and explainability
-def process_catalog_item(image_input, bg_color=(255, 255, 255)) -> Dict[str, Any]:
+def process_catalog_item(image_input, bg_color=(255, 255, 255)) -> dict[str, Any]:
     classification = classify_product(image_input)
     detections = detect_catalog_objects(image_input)
     mask = segment_product(image_input)
@@ -72,7 +73,7 @@ def process_catalog_item(image_input, bg_color=(255, 255, 255)) -> Dict[str, Any
     }
 
 # Backward-compatible lightweight inspection
-def analyze_catalog_image(image_input) -> Dict[str, Any]:
+def analyze_catalog_image(image_input) -> dict[str, Any]:
     result = process_catalog_item(image_input)
     return {
         "classification": result["classification"],

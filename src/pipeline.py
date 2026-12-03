@@ -1,16 +1,21 @@
 # Model Training Pipeline
 
-from pathlib import Path
 import joblib
-
-from sklearn.pipeline import Pipeline
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, roc_auc_score, classification_report
+from sklearn.metrics import (
+    accuracy_score,
+    classification_report,
+    f1_score,
+    precision_score,
+    recall_score,
+    roc_auc_score,
+)
+from sklearn.pipeline import Pipeline
 
 from src.preprocessing import (
-    get_train_test_data,
-    get_preprocessor,
     BASE_DIR,
+    get_preprocessor,
+    get_train_test_data,
 )
 
 MODEL_PATH = BASE_DIR / "models" / "churn_pipeline_baseline.joblib"

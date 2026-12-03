@@ -1,38 +1,39 @@
 # Feature Engineering
 
-from pathlib import Path
 import warnings
-import numpy as np
-import pandas as pd
-import joblib
 
+import joblib
+import pandas as pd
+import xgboost as xgb
 from sklearn.base import BaseEstimator, TransformerMixin
+from sklearn.compose import ColumnTransformer
+from sklearn.decomposition import PCA
+from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import (
     StratifiedKFold,
     cross_val_score,
 )
-from sklearn.preprocessing import OneHotEncoder, StandardScaler
-from sklearn.compose import ColumnTransformer
 from sklearn.pipeline import Pipeline
-from sklearn.decomposition import PCA
-from sklearn.ensemble import RandomForestClassifier
-import xgboost as xgb
-XGBClassifier = getattr(xgb, "XGBClassifier")
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+XGBClassifier = xgb.XGBClassifier
 from sklearn.metrics import (
     accuracy_score,
+    classification_report,
+    f1_score,
     precision_score,
     recall_score,
-    f1_score,
     roc_auc_score,
-    classification_report,
 )
 
 from src.preprocessing import (
-    get_train_test_data,
-    get_preprocessor as get_raw_preprocessor,
-    NUMERICAL_COLS,
-    CATEGORICAL_COLS,
     BASE_DIR,
+    CATEGORICAL_COLS,
+    NUMERICAL_COLS,
+    get_train_test_data,
+)
+from src.preprocessing import (
+    get_preprocessor as get_raw_preprocessor,
 )
 
 warnings.filterwarnings("ignore")

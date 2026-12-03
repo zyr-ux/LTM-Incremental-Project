@@ -1,9 +1,11 @@
 import json
-import joblib
 from pathlib import Path
-import numpy as np
+
+import joblib
 import keras
-from src.demand_forecast_seq2seq import Seq2SeqAttentionModel, BahdanauAttention
+import numpy as np
+
+from src.demand_forecast_seq2seq import BahdanauAttention, Seq2SeqAttentionModel
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 MODEL_PATH = BASE_DIR / "models" / "demand_seq2seq_attention_v10.keras"

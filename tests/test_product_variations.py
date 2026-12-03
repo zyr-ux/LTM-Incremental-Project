@@ -1,16 +1,17 @@
 from pathlib import Path
+
 import numpy as np
 from PIL import Image
+
+from src.marketing_service import get_marketing_service
 from src.product_variations import (
-    VARIATION_STYLES,
     ProductVariationGenerator,
 )
 from src.promo_video_generator import (
-    build_promo_video,
     generate_product_promo_clip,
     interpolate_frames,
 )
-from src.marketing_service import get_marketing_service
+
 
 def test_product_variation_generator_synthetic():
     generator = ProductVariationGenerator(use_mock=True)

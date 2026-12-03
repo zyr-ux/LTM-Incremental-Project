@@ -1,12 +1,13 @@
 import json
-import joblib
 from pathlib import Path
+
+import joblib
+import keras
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from sklearn.preprocessing import MinMaxScaler
-import keras
 from keras import layers
+from sklearn.preprocessing import MinMaxScaler
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 RAW_DATA_PATH = BASE_DIR / "data" / "raw" / "store_item_demand.csv"

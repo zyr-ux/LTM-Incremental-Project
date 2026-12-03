@@ -1,7 +1,10 @@
+from src.assistant_service import (
+    RetailAssistantModule,
+)
 from src.llm_client import LLMClient
 from src.review_summarizer import ReviewSummarizer
 from src.support_chatbot import SupportChatbot
-from src.assistant_service import RetailAssistantModule, chat_with_assistant, summarize_product_reviews
+
 
 def test_llm_client_fallback():
     client = LLMClient(api_key="")

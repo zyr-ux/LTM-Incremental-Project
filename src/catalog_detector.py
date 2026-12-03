@@ -1,5 +1,6 @@
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any
+
 from ultralytics import YOLO
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -13,7 +14,7 @@ def get_detector() -> YOLO:
         _detector = YOLO(str(YOLO_MODEL_PATH))
     return _detector
 
-def detect_catalog_objects(image_input, conf: float = 0.25) -> List[Dict[str, Any]]:
+def detect_catalog_objects(image_input, conf: float = 0.25) -> list[dict[str, Any]]:
     model = get_detector()
     results = model.predict(image_input, conf=conf, verbose=False)
     detections = []

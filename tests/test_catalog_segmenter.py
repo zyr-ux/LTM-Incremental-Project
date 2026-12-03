@@ -1,6 +1,7 @@
 import numpy as np
 import pytest
 from PIL import Image
+
 from src.catalog_segmenter import composite_on_background, segment_product
 
 

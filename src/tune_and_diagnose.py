@@ -1,35 +1,25 @@
 # Model Fine Tuning
 
-from pathlib import Path
 import warnings
+
+import joblib
 import numpy as np
 import pandas as pd
-import joblib
-
-from sklearn.model_selection import (
-    GridSearchCV,
-    StratifiedKFold,
-    learning_curve
-)
-from sklearn.pipeline import Pipeline
-from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import RandomForestClassifier
-from sklearn.tree import DecisionTreeClassifier
-from sklearn.svm import SVC
+from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
     accuracy_score,
+    f1_score,
     precision_score,
     recall_score,
-    f1_score,
     roc_auc_score,
-    classification_report
 )
+from sklearn.model_selection import GridSearchCV, StratifiedKFold, learning_curve
+from sklearn.pipeline import Pipeline
+from sklearn.svm import SVC
+from sklearn.tree import DecisionTreeClassifier
 
-from src.preprocessing import (
-    get_train_test_data,
-    get_preprocessor,
-    BASE_DIR
-)
+from src.preprocessing import BASE_DIR, get_preprocessor, get_train_test_data
 
 warnings.filterwarnings("ignore")
 
@@ -194,7 +184,7 @@ def lock_champion(tuning_results):
     print(f"Locked Champion: {champion_name}")
     print(f"Optimal Hyperparameters: {champion_data['best_params']}")
     print(f"CV ROC-AUC Score: {champion_data['cv_score']:.4f} (Train: {champion_data['train_score']:.4f})")
-    print(f"Saved artifacts:")
+    print("Saved artifacts:")
     print(f"  -> {CHURN_V3_MODEL_PATH}")
     print(f"  -> {CHAMPION_MODEL_PATH}")
 

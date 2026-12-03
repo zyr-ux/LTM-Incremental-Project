@@ -1,7 +1,3 @@
-import os
-from pathlib import Path
-from typing import Dict, List, Optional
-import pandas as pd
 from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
 
 MODEL_NAME = "t5-small"
@@ -18,7 +14,7 @@ class ReviewSummarizer:
             self.model = AutoModelForSeq2SeqLM.from_pretrained(self.model_name, local_files_only=True)
             self.model.eval()
 
-    def summarize_reviews(self, reviews: List[str], max_length: int = 60, min_length: int = 15) -> str:
+    def summarize_reviews(self, reviews: list[str], max_length: int = 60, min_length: int = 15) -> str:
         if not reviews:
             return "No reviews available to summarize."
         self._load_model()
@@ -38,7 +34,7 @@ class ReviewSummarizer:
         decoded = self.tokenizer.decode(summary_ids[0], skip_special_tokens=True)
         return str(decoded).strip()
 
-    def extract_review_themes(self, reviews: List[str]) -> Dict[str, List[str]]:
+    def extract_review_themes(self, reviews: list[str]) -> dict[str, list[str]]:
         pos_keywords = ["love", "great", "excellent", "comfortable", "perfect", "good", "nice", "durable"]
         neg_keywords = ["poor", "bad", "small", "tight", "broke", "terrible", "cheap", "waste", "disappointed"]
         pos_aspects = []
@@ -56,7 +52,7 @@ class ReviewSummarizer:
             "concerns": neg_aspects[:4]
         }
 
-    def summarize_product_reviews(self, product_name: str, reviews: List[str]) -> Dict:
+    def summarize_product_reviews(self, product_name: str, reviews: list[str]) -> dict:
         summary_text = self.summarize_reviews(reviews)
         themes = self.extract_review_themes(reviews)
         return {

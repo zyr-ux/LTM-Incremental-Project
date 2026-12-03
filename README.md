@@ -114,6 +114,13 @@ RetailMind AI is an end-to-end retail AI platform built incrementally across 35 
 - **Service Integration**: Wired into `src/assistant_service.py` (`RetailAssistantModule.chat`), surfacing `agents_used` alongside `tool_calls` and `used_rag`.
 - **Tests**: `tests/test_multi_agent_orchestrator.py` (4 tests covering single-agent routes and end-to-end multi-agent hand-offs).
 
+### 15. LoRA Fine-Tuning — Retail Support Adapter (Day 23)
+- **Dataset**: Assembled 112 instruction-response pairs (`data/processed/support_lora_dataset.json`) combining synthetic retail support transcripts (returns, shipping, damaged items, sizing) and relabeled `amazon_polarity` reviews (`data/processed/reviews_sentiment_sample.parquet`).
+- **Core Libraries**: `transformers`, `peft`, `torch`, `matplotlib`
+- **LoRA Adapter Fine-Tuning**: `src/lora_support_model.py` (`LoRASupportAssistant`) attaches `LoraConfig` (`r=8`, `lora_alpha=16`, `target_modules=["q", "v"]`) to `t5-small`, training only **294,912** of **60,801,536** parameters (~0.49%), saving adapters to `models/retail_support_lora_v23/`.
+- **Evaluation & Trade-Off**: `docs/day23_lora_vs_api_evaluation.png` and `models/day23_lora_eval_metrics.json` compare the local LoRA model (1.00 brand tone, 0.375 intent accuracy, \$0.00/1k API cost) against the API/fallback baseline (1.00 brand tone, 0.625 intent accuracy), routing standard FAQs/review replies to LoRA and complex cases to RAG + API LLM.
+- **Service Integration & Tests**: Wired `draft_support_reply` into `src/assistant_service.py` and verified with `tests/test_lora_support_model.py` (5 tests).
+
 ---
 
 ## 📊 Model Evaluation & Benchmarking

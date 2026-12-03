@@ -1,9 +1,6 @@
-import os
-from pathlib import Path
-from typing import Any, Dict, List, Optional
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
 import torch
+from PIL import Image, ImageDraw
 
 try:
     from diffusers import DPMSolverMultistepScheduler, StableDiffusionPipeline
@@ -28,7 +25,7 @@ class MarketingImageGenerator:
     def __init__(
         self,
         model_id: str = DEFAULT_MODEL_ID,
-        device: Optional[str] = None,
+        device: str | None = None,
         use_mock: bool = False
     ):
         self.model_id = model_id
@@ -41,7 +38,7 @@ class MarketingImageGenerator:
         product_name: str,
         category: str,
         style_preset: str = "studio_minimalist",
-        setting_context: Optional[str] = None
+        setting_context: str | None = None
     ) -> str:
         preset_desc = BRAND_STYLE_PRESETS.get(style_preset, BRAND_STYLE_PRESETS["studio_minimalist"])
         setting_text = f", situated in a {setting_context}" if bool(setting_context) else ""
@@ -65,7 +62,7 @@ class MarketingImageGenerator:
         negative_prompt: str = DEFAULT_NEGATIVE_PROMPT,
         guidance_scale: float = 7.5,
         num_inference_steps: int = 25,
-        seed: Optional[int] = 42,
+        seed: int | None = 42,
         width: int = 512,
         height: int = 512
     ) -> Image.Image:
@@ -95,7 +92,7 @@ class MarketingImageGenerator:
     def _generate_synthetic_preview(
         self,
         prompt: str,
-        seed: Optional[int],
+        seed: int | None,
         width: int,
         height: int
     ) -> Image.Image:

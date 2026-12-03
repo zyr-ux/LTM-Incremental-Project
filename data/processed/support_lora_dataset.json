@@ -1,0 +1,562 @@
+[
+  {
+    "category": "returns",
+    "instruction": "Respond to retail support customer: I bought a jacket last week and it does not fit. How do I return it?",
+    "response": "Thank you for contacting RetailMind Support. You can return any unworn item within 30 days of delivery for a full refund, processed in 3 to 5 business days."
+  },
+  {
+    "category": "returns",
+    "instruction": "Respond to retail support customer: I bought a jacket last week and it does not fit. How do I return it?",
+    "response": "Thank you for contacting RetailMind Support. You can return any unworn item within 30 days of delivery for a full refund, processed in 3 to 5 business days."
+  },
+  {
+    "category": "returns",
+    "instruction": "Respond to retail support customer: I bought a jacket last week and it does not fit. How do I return it?",
+    "response": "Thank you for contacting RetailMind Support. You can return any unworn item within 30 days of delivery for a full refund, processed in 3 to 5 business days."
+  },
+  {
+    "category": "returns",
+    "instruction": "Respond to retail support customer: I bought a jacket last week and it does not fit. How do I return it?",
+    "response": "Thank you for contacting RetailMind Support. You can return any unworn item within 30 days of delivery for a full refund, processed in 3 to 5 business days."
+  },
+  {
+    "category": "returns",
+    "instruction": "Respond to retail support customer: When will my refund show up after I send back my shoes?",
+    "response": "Thank you for reaching out to RetailMind Support. Once your returned shoes arrive at our warehouse, your refund is processed within 3 to 5 business days."
+  },
+  {
+    "category": "returns",
+    "instruction": "Respond to retail support customer: When will my refund show up after I send back my shoes?",
+    "response": "Thank you for reaching out to RetailMind Support. Once your returned shoes arrive at our warehouse, your refund is processed within 3 to 5 business days."
+  },
+  {
+    "category": "returns",
+    "instruction": "Respond to retail support customer: When will my refund show up after I send back my shoes?",
+    "response": "Thank you for reaching out to RetailMind Support. Once your returned shoes arrive at our warehouse, your refund is processed within 3 to 5 business days."
+  },
+  {
+    "category": "returns",
+    "instruction": "Respond to retail support customer: When will my refund show up after I send back my shoes?",
+    "response": "Thank you for reaching out to RetailMind Support. Once your returned shoes arrive at our warehouse, your refund is processed within 3 to 5 business days."
+  },
+  {
+    "category": "shipping",
+    "instruction": "Respond to retail support customer: How long does express shipping take for domestic orders?",
+    "response": "Thank you for shopping with RetailMind. Express shipping delivers within 1 to 2 business days with live tracking, while standard shipping takes 3 to 5 business days."
+  },
+  {
+    "category": "shipping",
+    "instruction": "Respond to retail support customer: How long does express shipping take for domestic orders?",
+    "response": "Thank you for shopping with RetailMind. Express shipping delivers within 1 to 2 business days with live tracking, while standard shipping takes 3 to 5 business days."
+  },
+  {
+    "category": "shipping",
+    "instruction": "Respond to retail support customer: How long does express shipping take for domestic orders?",
+    "response": "Thank you for shopping with RetailMind. Express shipping delivers within 1 to 2 business days with live tracking, while standard shipping takes 3 to 5 business days."
+  },
+  {
+    "category": "shipping",
+    "instruction": "Respond to retail support customer: How long does express shipping take for domestic orders?",
+    "response": "Thank you for shopping with RetailMind. Express shipping delivers within 1 to 2 business days with live tracking, while standard shipping takes 3 to 5 business days."
+  },
+  {
+    "category": "shipping",
+    "instruction": "Respond to retail support customer: My package tracking has not updated in two days. What should I do?",
+    "response": "We apologize for the shipping delay. Standard delivery takes 3 to 5 business days, and our team can check your tracking status or assist with a replacement if it stalls."
+  },
+  {
+    "category": "shipping",
+    "instruction": "Respond to retail support customer: My package tracking has not updated in two days. What should I do?",
+    "response": "We apologize for the shipping delay. Standard delivery takes 3 to 5 business days, and our team can check your tracking status or assist with a replacement if it stalls."
+  },
+  {
+    "category": "shipping",
+    "instruction": "Respond to retail support customer: My package tracking has not updated in two days. What should I do?",
+    "response": "We apologize for the shipping delay. Standard delivery takes 3 to 5 business days, and our team can check your tracking status or assist with a replacement if it stalls."
+  },
+  {
+    "category": "shipping",
+    "instruction": "Respond to retail support customer: My package tracking has not updated in two days. What should I do?",
+    "response": "We apologize for the shipping delay. Standard delivery takes 3 to 5 business days, and our team can check your tracking status or assist with a replacement if it stalls."
+  },
+  {
+    "category": "damaged",
+    "instruction": "Respond to retail support customer: My ceramic mug arrived cracked in the box. Can I get a new one?",
+    "response": "We sincerely apologize for the damaged item. Please share a quick photo within 48 hours of delivery and we will send an immediate replacement or full refund."
+  },
+  {
+    "category": "damaged",
+    "instruction": "Respond to retail support customer: My ceramic mug arrived cracked in the box. Can I get a new one?",
+    "response": "We sincerely apologize for the damaged item. Please share a quick photo within 48 hours of delivery and we will send an immediate replacement or full refund."
+  },
+  {
+    "category": "damaged",
+    "instruction": "Respond to retail support customer: My ceramic mug arrived cracked in the box. Can I get a new one?",
+    "response": "We sincerely apologize for the damaged item. Please share a quick photo within 48 hours of delivery and we will send an immediate replacement or full refund."
+  },
+  {
+    "category": "damaged",
+    "instruction": "Respond to retail support customer: My ceramic mug arrived cracked in the box. Can I get a new one?",
+    "response": "We sincerely apologize for the damaged item. Please share a quick photo within 48 hours of delivery and we will send an immediate replacement or full refund."
+  },
+  {
+    "category": "damaged",
+    "instruction": "Respond to retail support customer: The zipper on my new backpack broke on the first day.",
+    "response": "We are sorry your backpack arrived with a defect. RetailMind Support offers a free immediate replacement or full refund for damaged goods reported within 48 hours."
+  },
+  {
+    "category": "damaged",
+    "instruction": "Respond to retail support customer: The zipper on my new backpack broke on the first day.",
+    "response": "We are sorry your backpack arrived with a defect. RetailMind Support offers a free immediate replacement or full refund for damaged goods reported within 48 hours."
+  },
+  {
+    "category": "damaged",
+    "instruction": "Respond to retail support customer: The zipper on my new backpack broke on the first day.",
+    "response": "We are sorry your backpack arrived with a defect. RetailMind Support offers a free immediate replacement or full refund for damaged goods reported within 48 hours."
+  },
+  {
+    "category": "damaged",
+    "instruction": "Respond to retail support customer: The zipper on my new backpack broke on the first day.",
+    "response": "We are sorry your backpack arrived with a defect. RetailMind Support offers a free immediate replacement or full refund for damaged goods reported within 48 hours."
+  },
+  {
+    "category": "sizing",
+    "instruction": "Respond to retail support customer: Should I order my usual size in the cotton denim jacket?",
+    "response": "Thank you for asking RetailMind Support. Our apparel fits true to standard size, and we recommend checking the size chart or sizing up for a relaxed fit."
+  },
+  {
+    "category": "sizing",
+    "instruction": "Respond to retail support customer: Should I order my usual size in the cotton denim jacket?",
+    "response": "Thank you for asking RetailMind Support. Our apparel fits true to standard size, and we recommend checking the size chart or sizing up for a relaxed fit."
+  },
+  {
+    "category": "sizing",
+    "instruction": "Respond to retail support customer: Should I order my usual size in the cotton denim jacket?",
+    "response": "Thank you for asking RetailMind Support. Our apparel fits true to standard size, and we recommend checking the size chart or sizing up for a relaxed fit."
+  },
+  {
+    "category": "sizing",
+    "instruction": "Respond to retail support customer: Should I order my usual size in the cotton denim jacket?",
+    "response": "Thank you for asking RetailMind Support. Our apparel fits true to standard size, and we recommend checking the size chart or sizing up for a relaxed fit."
+  },
+  {
+    "category": "sizing",
+    "instruction": "Respond to retail support customer: Are your running sneakers true to size for wide feet?",
+    "response": "Thank you for contacting RetailMind Support. Our sneakers follow standard sizing; if you prefer extra room or have wide feet, we suggest ordering half a size up."
+  },
+  {
+    "category": "sizing",
+    "instruction": "Respond to retail support customer: Are your running sneakers true to size for wide feet?",
+    "response": "Thank you for contacting RetailMind Support. Our sneakers follow standard sizing; if you prefer extra room or have wide feet, we suggest ordering half a size up."
+  },
+  {
+    "category": "sizing",
+    "instruction": "Respond to retail support customer: Are your running sneakers true to size for wide feet?",
+    "response": "Thank you for contacting RetailMind Support. Our sneakers follow standard sizing; if you prefer extra room or have wide feet, we suggest ordering half a size up."
+  },
+  {
+    "category": "sizing",
+    "instruction": "Respond to retail support customer: Are your running sneakers true to size for wide feet?",
+    "response": "Thank you for contacting RetailMind Support. Our sneakers follow standard sizing; if you prefer extra room or have wide feet, we suggest ordering half a size up."
+  },
+  {
+    "category": "positive_review",
+    "instruction": "Respond to retail support customer review: Excellent for the Price - My ex bought these for me for $70 to get me into hiking here in the Cascades around Seattle (I have always hiked wearing regular shoes, but on flatter ter",
+    "response": "Thank you for your positive feedback! We are glad you loved your RetailMind purchase and appreciate your support."
+  },
+  {
+    "category": "positive_review",
+    "instruction": "Respond to retail support customer review: Another RA Gem! - For those of you that read my review for \"From One,\" pretty much what I said in that review is a repeat. This is an excellent CD, though toned down \"From One,\" it",
+    "response": "Thank you for your positive feedback! We are glad you loved your RetailMind purchase and appreciate your support."
+  },
+  {
+    "category": "positive_review",
+    "instruction": "Respond to retail support customer review: One of my favorite books as a kid. - This ought to be required reading for every boy or girl between the ages of 8-12. Enjoyable, readable, exciting, and above all, heart-warming.",
+    "response": "Thank you for your positive feedback! We are glad you loved your RetailMind purchase and appreciate your support."
+  },
+  {
+    "category": "positive_review",
+    "instruction": "Respond to retail support customer review: A museum exhibit inside a book - This book was in my library's Genealogy section, and you're not allowed to take Genealogy books out of the library. But I liked it enough to sit in",
+    "response": "Thank you for your positive feedback! We are glad you loved your RetailMind purchase and appreciate your support."
+  },
+  {
+    "category": "positive_review",
+    "instruction": "Respond to retail support customer review: Easy read...entertaining. - As always a Maeve Binchy feel good story. Fast read but once I pickup any of her books, I cannot put down until I finish. Characters had depth. Would re",
+    "response": "Thank you for your positive feedback! We are glad you loved your RetailMind purchase and appreciate your support."
+  },
+  {
+    "category": "positive_review",
+    "instruction": "Respond to retail support customer review: leave your seat and hop a plane!!! - I saw this movie at a sneak preview and will see it again when it comes out just because I know a few people who need to see this movie. This m",
+    "response": "Thank you for your positive feedback! We are glad you loved your RetailMind purchase and appreciate your support."
+  },
+  {
+    "category": "positive_review",
+    "instruction": "Respond to retail support customer review: works great - This mold is great for what I need. Chocolate pops right out of the plastic. would buy again if needed",
+    "response": "Thank you for your positive feedback! We are glad you loved your RetailMind purchase and appreciate your support."
+  },
+  {
+    "category": "positive_review",
+    "instruction": "Respond to retail support customer review: Decent book for its time. - This book was written in 1923, and I have an original copy I bought online from some book site.It is worth the read, and it has some history to it. (Nam",
+    "response": "Thank you for your positive feedback! We are glad you loved your RetailMind purchase and appreciate your support."
+  },
+  {
+    "category": "positive_review",
+    "instruction": "Respond to retail support customer review: Tells of a Venice where magic is alive - Mercedes Lackey, Eric Flint & Dave Freer's Shadow Of The Lion is set in 1537 and tells of a Venice where magic is alive and two vagabond br",
+    "response": "Thank you for your positive feedback! We are glad you loved your RetailMind purchase and appreciate your support."
+  },
+  {
+    "category": "positive_review",
+    "instruction": "Respond to retail support customer review: Delightful, exotic world seen through a cat's eyes - \"The Rabbi's Cat,\" by French artist and filmmaker Joann Sfar, is a whimsical, charming fable featuring a rabbi, his lovely daug",
+    "response": "Thank you for your positive feedback! We are glad you loved your RetailMind purchase and appreciate your support."
+  },
+  {
+    "category": "positive_review",
+    "instruction": "Respond to retail support customer review: Think for your self! - \"If people let government decide what foods they eat and what medicines they take, their bodies will soon be in as sorry a state as are the souls of those wh",
+    "response": "Thank you for your positive feedback! We are glad you loved your RetailMind purchase and appreciate your support."
+  },
+  {
+    "category": "positive_review",
+    "instruction": "Respond to retail support customer review: YOU NEED TO LISTEN TO THEIR FIRST CD - Ok i admit that this cd isn't the greatest for charlie mars, but their first cd is really good and its called broken arrow and i love it. if ",
+    "response": "Thank you for your positive feedback! We are glad you loved your RetailMind purchase and appreciate your support."
+  },
+  {
+    "category": "positive_review",
+    "instruction": "Respond to retail support customer review: Interesting - This was a very fascinating read. It does not focus only on Mothamn sightings, but all the other strange events that were supposed to have happened. If you are lookin",
+    "response": "Thank you for your positive feedback! We are glad you loved your RetailMind purchase and appreciate your support."
+  },
+  {
+    "category": "positive_review",
+    "instruction": "Respond to retail support customer review: Excellent Ski Tours for the Western Sierra - This book has 59 tours in the Yosemite, Kings Canyon, and Sequoia National Park areas and around Huntington Lake. Describes some beauti",
+    "response": "Thank you for your positive feedback! We are glad you loved your RetailMind purchase and appreciate your support."
+  },
+  {
+    "category": "positive_review",
+    "instruction": "Respond to retail support customer review: It'll get in your head ... - I saw the video for Galang on BPM and was laughing out loud. This skinny little Sri Lankan girl was spitting out london ghetto rap while dancing crazil",
+    "response": "Thank you for your positive feedback! We are glad you loved your RetailMind purchase and appreciate your support."
+  },
+  {
+    "category": "positive_review",
+    "instruction": "Respond to retail support customer review: Enjoyable novel - This was the first Xanth novel I ever read, but it was easy enough to get into. I wasn't too confused by reference to other Xanth novels as they were minimal and ",
+    "response": "Thank you for your positive feedback! We are glad you loved your RetailMind purchase and appreciate your support."
+  },
+  {
+    "category": "positive_review",
+    "instruction": "Respond to retail support customer review: Just like the hospital and doc's clinic - I bought 3 other types of thermometers -temporal scan, auxuliary thermometer (but), oral thermometer, but was getting tired of guessing he",
+    "response": "Thank you for your positive feedback! We are glad you loved your RetailMind purchase and appreciate your support."
+  },
+  {
+    "category": "positive_review",
+    "instruction": "Respond to retail support customer review: Comprehensive Introduction - Logically enough Professor Herrick begins with an overview of his subject. He concludes with some of the better known modern rhetoricians. In between t",
+    "response": "Thank you for your positive feedback! We are glad you loved your RetailMind purchase and appreciate your support."
+  },
+  {
+    "category": "positive_review",
+    "instruction": "Respond to retail support customer review: I can't stop playing this CD. - You can't like electric guitar and not love this CD. It's smooth, jazzy, and bluesy all at the same time. If you liked the music in the film \"Bull D",
+    "response": "Thank you for your positive feedback! We are glad you loved your RetailMind purchase and appreciate your support."
+  },
+  {
+    "category": "positive_review",
+    "instruction": "Respond to retail support customer review: Good product - I read the reviews for this product and purchased. I am an Ardyss wearer and after that brand this one is a piece of cake. I purchased a small but need an extra smal",
+    "response": "Thank you for your positive feedback! We are glad you loved your RetailMind purchase and appreciate your support."
+  },
+  {
+    "category": "positive_review",
+    "instruction": "Respond to retail support customer review: heart is stiil beating - heart is still beating after all these years. yes, they did have hits in the '70s with magic man, dreamboat annie,baracuda,straight on,and dog and butterfl",
+    "response": "Thank you for your positive feedback! We are glad you loved your RetailMind purchase and appreciate your support."
+  },
+  {
+    "category": "positive_review",
+    "instruction": "Respond to retail support customer review: A must for fans of The Band - This is a terrific video - especially if you are a fan of The Band.I never realized how great Richard Manual was until I saw this video.",
+    "response": "Thank you for your positive feedback! We are glad you loved your RetailMind purchase and appreciate your support."
+  },
+  {
+    "category": "positive_review",
+    "instruction": "Respond to retail support customer review: Incredibly engrossing - I absolutely loved this book, it was so engrossing, could not put it down. Hawthorne has wonderful descriptions, it is a fascinating time in history and he ",
+    "response": "Thank you for your positive feedback! We are glad you loved your RetailMind purchase and appreciate your support."
+  },
+  {
+    "category": "positive_review",
+    "instruction": "Respond to retail support customer review: Delicious Electronics... - I had purchased Cirrus' second album first (Back on a Mission) and it really appealed to a broad electronic audience, but Drop the Break is probably more",
+    "response": "Thank you for your positive feedback! We are glad you loved your RetailMind purchase and appreciate your support."
+  },
+  {
+    "category": "positive_review",
+    "instruction": "Respond to retail support customer review: Another fun Rudy Maxa DVD - We have enjoyed all of the Rudy Maxa DVD travel series, especially in BluRay. The programs help when viewed prior to travel and are most enjoyable post-",
+    "response": "Thank you for your positive feedback! We are glad you loved your RetailMind purchase and appreciate your support."
+  },
+  {
+    "category": "positive_review",
+    "instruction": "Respond to retail support customer review: Great travel guide to Europe! - This book is realy great for everybody who likes to travel Europe. The combination of good pictures, illustration and texts is perfect. You get a go",
+    "response": "Thank you for your positive feedback! We are glad you loved your RetailMind purchase and appreciate your support."
+  },
+  {
+    "category": "positive_review",
+    "instruction": "Respond to retail support customer review: MORE THAN LETTERS... - I admit that I bought this album for the title track alone. After all, had that been the only good track on this CD I still would have felt that it was worth",
+    "response": "Thank you for your positive feedback! We are glad you loved your RetailMind purchase and appreciate your support."
+  },
+  {
+    "category": "positive_review",
+    "instruction": "Respond to retail support customer review: Great for basic MIDI understanding and Setup - I am a student at musicians Institute in LA. I wanted to learn more about MIDI and bought this book.It has old pictures and couple se",
+    "response": "Thank you for your positive feedback! We are glad you loved your RetailMind purchase and appreciate your support."
+  },
+  {
+    "category": "positive_review",
+    "instruction": "Respond to retail support customer review: SOLID METAL!! - Very gald these guys are back, this is the debut album by Hallows Eve and it's brutal, hard edged, pure thrash the way it was ment to be. When I think of the pure 8",
+    "response": "Thank you for your positive feedback! We are glad you loved your RetailMind purchase and appreciate your support."
+  },
+  {
+    "category": "positive_review",
+    "instruction": "Respond to retail support customer review: Poly tape - Does a great job highly visible. Works well with the different fencers that I use in the different pastures. Last a long time. Can't beat it for the price.",
+    "response": "Thank you for your positive feedback! We are glad you loved your RetailMind purchase and appreciate your support."
+  },
+  {
+    "category": "positive_review",
+    "instruction": "Respond to retail support customer review: A MUST HAVE - When I purchased this cd I had already listened to some songs on it and I liked them very much, so I bought the cd thinking that those were going to be the only ones ",
+    "response": "Thank you for your positive feedback! We are glad you loved your RetailMind purchase and appreciate your support."
+  },
+  {
+    "category": "positive_review",
+    "instruction": "Respond to retail support customer review: Excellent - Very Useful - I find this book highly useful as a desktop reference for just about anything HTML/DHTML related. In addition, Powell does a great job of introducing topi",
+    "response": "Thank you for your positive feedback! We are glad you loved your RetailMind purchase and appreciate your support."
+  },
+  {
+    "category": "positive_review",
+    "instruction": "Respond to retail support customer review: Just kidding around - This book was hilarious. I read it yesterday, and I am still laughing my Asimov. Get it? Hahahaha. Huh. Okay. Nevermind.",
+    "response": "Thank you for your positive feedback! We are glad you loved your RetailMind purchase and appreciate your support."
+  },
+  {
+    "category": "positive_review",
+    "instruction": "Respond to retail support customer review: Jabra Eargels Great Help for my Jawbone II - While I loved the sound of my Jawbone II headset, it would not remain secured with the eargels provided. These Jabra eargels work wonde",
+    "response": "Thank you for your positive feedback! We are glad you loved your RetailMind purchase and appreciate your support."
+  },
+  {
+    "category": "positive_review",
+    "instruction": "Respond to retail support customer review: Old and good - This book is worth to keep in your collection as it does not only advise what to do with sourdough but Ruth also told you what the picture of past 100 years ago in A",
+    "response": "Thank you for your positive feedback! We are glad you loved your RetailMind purchase and appreciate your support."
+  },
+  {
+    "category": "positive_review",
+    "instruction": "Respond to retail support customer review: A very important book - This is a powerful book. It is written in a clear and engaging style. It is important that people know about the human rights abuses going on in Sudan. Mr. ",
+    "response": "Thank you for your positive feedback! We are glad you loved your RetailMind purchase and appreciate your support."
+  },
+  {
+    "category": "positive_review",
+    "instruction": "Respond to retail support customer review: Worth the money. - Needed place for kids to sleep while visiting grandma and now they argue over who gets to sleep on the air mattress. Both think it's more comfy than their bed at",
+    "response": "Thank you for your positive feedback! We are glad you loved your RetailMind purchase and appreciate your support."
+  },
+  {
+    "category": "positive_review",
+    "instruction": "Respond to retail support customer review: 80's High Tech with Rock Emotion - Although all of Mr Hines work is high quality, Waving Not Drowning (for me) is the highlight of the 3 A&M projects. The song \"Curious Kind\" is si",
+    "response": "Thank you for your positive feedback! We are glad you loved your RetailMind purchase and appreciate your support."
+  },
+  {
+    "category": "positive_review",
+    "instruction": "Respond to retail support customer review: good artwork too! - The review with all the details about the depth and levels of the story hits the mark so I won't repeat it. However, I will emphasize what was not commented on.",
+    "response": "Thank you for your positive feedback! We are glad you loved your RetailMind purchase and appreciate your support."
+  },
+  {
+    "category": "positive_review",
+    "instruction": "Respond to retail support customer review: Perfect for getting rid of pesky love handles - Typically I wear a medium adult women's sized shirt and a large in juniors- and I have pesky love handles thanks to my 2 beautiful b",
+    "response": "Thank you for your positive feedback! We are glad you loved your RetailMind purchase and appreciate your support."
+  },
+  {
+    "category": "negative_review",
+    "instruction": "Respond to retail support customer review: Stiff and Smells like drying paint - You get what you pay for. This pillow is stiff and smelled like drying paint for 4 days. I thought I was getting a non name brand version of th",
+    "response": "We sincerely apologize for your experience. Please contact RetailMind Support so we can arrange a quick replacement or refund."
+  },
+  {
+    "category": "negative_review",
+    "instruction": "Respond to retail support customer review: Not her best........... - Before I begin, let me just say that I absolutely love her Dark series. Those books are great. This one had potential, but it just fell flat. Her characte",
+    "response": "We sincerely apologize for your experience. Please contact RetailMind Support so we can arrange a quick replacement or refund."
+  },
+  {
+    "category": "negative_review",
+    "instruction": "Respond to retail support customer review: Illegible - It was an illegible **photocopy**. It appeared as if someone took a picture of every page of an original \"Principles of Science\", then faxed those pictures to the print",
+    "response": "We sincerely apologize for your experience. Please contact RetailMind Support so we can arrange a quick replacement or refund."
+  },
+  {
+    "category": "negative_review",
+    "instruction": "Respond to retail support customer review: sucks - I just received two of these guns today and they both broke after about two minutes of shooting, don't buy it!!!",
+    "response": "We sincerely apologize for your experience. Please contact RetailMind Support so we can arrange a quick replacement or refund."
+  },
+  {
+    "category": "negative_review",
+    "instruction": "Respond to retail support customer review: The characters seem unrealsitic and have a very bad attitude - I don't understand how Clarence Day, a good author, wrote this wretched book. A father should not be that vulgar, and",
+    "response": "We sincerely apologize for your experience. Please contact RetailMind Support so we can arrange a quick replacement or refund."
+  },
+  {
+    "category": "negative_review",
+    "instruction": "Respond to retail support customer review: Evolving?? - If the word evolving means that you simplify song structures and lyrics and make it more dull and lame then this band is really good at that. How can you say this band",
+    "response": "We sincerely apologize for your experience. Please contact RetailMind Support so we can arrange a quick replacement or refund."
+  },
+  {
+    "category": "negative_review",
+    "instruction": "Respond to retail support customer review: Works really well right up until it doesn't - It was a little big for me, but it worked really well until about two weeks ago. And then it just died. Mind you, this is two months a",
+    "response": "We sincerely apologize for your experience. Please contact RetailMind Support so we can arrange a quick replacement or refund."
+  },
+  {
+    "category": "negative_review",
+    "instruction": "Respond to retail support customer review: A 2 star movie at best & what a dog - I recorded this movie from freebie I got from dishNetwork and wow what a let down, Acting has really takening a nose drive on this one. Way to",
+    "response": "We sincerely apologize for your experience. Please contact RetailMind Support so we can arrange a quick replacement or refund."
+  },
+  {
+    "category": "negative_review",
+    "instruction": "Respond to retail support customer review: Worst purchase ever. - This was the worst product I ever bought. It held up only about 40 days and then, got more inflated on one side then the other. Of course ended in the trash.",
+    "response": "We sincerely apologize for your experience. Please contact RetailMind Support so we can arrange a quick replacement or refund."
+  },
+  {
+    "category": "negative_review",
+    "instruction": "Respond to retail support customer review: Hated it so much I returned it - I am a huge fan of Sophie Kinsella and normally love her books under the name of Madeline Wickham, too. This book, however, drove me nuts! I only m",
+    "response": "We sincerely apologize for your experience. Please contact RetailMind Support so we can arrange a quick replacement or refund."
+  },
+  {
+    "category": "negative_review",
+    "instruction": "Respond to retail support customer review: Basic Romeo and Juliet - I am a high school English teacher looking at the different versions of classics texts available for Kindle (fire), so my review will not be for the play i",
+    "response": "We sincerely apologize for your experience. Please contact RetailMind Support so we can arrange a quick replacement or refund."
+  },
+  {
+    "category": "negative_review",
+    "instruction": "Respond to retail support customer review: Unfortunately it wasn't entertaining in the least bit. - When I first ordered the CD, I figured it was going to be a hip, cool daddy vibe CD. However much to my dismay it sounds li",
+    "response": "We sincerely apologize for your experience. Please contact RetailMind Support so we can arrange a quick replacement or refund."
+  },
+  {
+    "category": "negative_review",
+    "instruction": "Respond to retail support customer review: this is not a region 1 set - I bought this set for my husband and brother for Christmas last year then we ended up buying a different set for the movie cash for the new movie. I we",
+    "response": "We sincerely apologize for your experience. Please contact RetailMind Support so we can arrange a quick replacement or refund."
+  },
+  {
+    "category": "negative_review",
+    "instruction": "Respond to retail support customer review: Unfortunately Cannot Do ZERO stars - This is not a book. It is nothing more than the postings from an AOL message board that is actually from way back in 1994. What a joke. I don't",
+    "response": "We sincerely apologize for your experience. Please contact RetailMind Support so we can arrange a quick replacement or refund."
+  },
+  {
+    "category": "negative_review",
+    "instruction": "Respond to retail support customer review: Fun if you can get it to stand up for any lenght of time - This again is Mattel proving to me that someone is not playing with the toys after they are made. Horrible construction, ",
+    "response": "We sincerely apologize for your experience. Please contact RetailMind Support so we can arrange a quick replacement or refund."
+  },
+  {
+    "category": "negative_review",
+    "instruction": "Respond to retail support customer review: Undecided - Be cautious - It worked for about a month. Even when it did work it was a hit or miss thing. I had to fool with it for a while. Maybe it was because I bought the cheape",
+    "response": "We sincerely apologize for your experience. Please contact RetailMind Support so we can arrange a quick replacement or refund."
+  },
+  {
+    "category": "negative_review",
+    "instruction": "Respond to retail support customer review: cool robots bad acting sloppy story - The Decepticons play the Autobots like a used violin and demostrate Cybertron's AI still has a long way to go. While LaBeouf and Turturro act ",
+    "response": "We sincerely apologize for your experience. Please contact RetailMind Support so we can arrange a quick replacement or refund."
+  },
+  {
+    "category": "negative_review",
+    "instruction": "Respond to retail support customer review: A waste of paper. - This book is one of many written during the \"Bubble Era\" by \"gaijin\" (primarily Americans) who really knew next to nothing about Japan, yet somehow found a publ",
+    "response": "We sincerely apologize for your experience. Please contact RetailMind Support so we can arrange a quick replacement or refund."
+  },
+  {
+    "category": "negative_review",
+    "instruction": "Respond to retail support customer review: It isn't a toy... - This is a decorative item that, although it's advertized as \"crystal,\" looks a great deal more like pressed glass. It does, however, come with \"lead content war",
+    "response": "We sincerely apologize for your experience. Please contact RetailMind Support so we can arrange a quick replacement or refund."
+  },
+  {
+    "category": "negative_review",
+    "instruction": "Respond to retail support customer review: huge LUMP after a few uses... - i only used this bed about a dozen times. it was never really all that comfortable and the last time i inflated it, a huge lump developed right in t",
+    "response": "We sincerely apologize for your experience. Please contact RetailMind Support so we can arrange a quick replacement or refund."
+  },
+  {
+    "category": "negative_review",
+    "instruction": "Respond to retail support customer review: Did not fit 2004 Kia Optima LX - I purchased this for my 2004 Kia Optima LX. When I went to install it, everything seemed good. But the car was about an inch wider than the hitch a",
+    "response": "We sincerely apologize for your experience. Please contact RetailMind Support so we can arrange a quick replacement or refund."
+  },
+  {
+    "category": "negative_review",
+    "instruction": "Respond to retail support customer review: I really wish i hadn't wasted my time - First, let me say, I'd heard that I might find the Dark Series of Christine Feehan's my cup of tea and for some unknown reason, thought this",
+    "response": "We sincerely apologize for your experience. Please contact RetailMind Support so we can arrange a quick replacement or refund."
+  },
+  {
+    "category": "negative_review",
+    "instruction": "Respond to retail support customer review: Utter Garbage - Dear potential sucker,My first airbed by intex sprung a leak in about a week, so I obtained a refund. I bought this model next, and it lasted almost twice as long!I",
+    "response": "We sincerely apologize for your experience. Please contact RetailMind Support so we can arrange a quick replacement or refund."
+  },
+  {
+    "category": "negative_review",
+    "instruction": "Respond to retail support customer review: Lasted a month - It actually lasted a whole month until it decided to deflate and go flat. I guess I am just hard on blowup beds.I was using it every day as a regular bed, perhaps ",
+    "response": "We sincerely apologize for your experience. Please contact RetailMind Support so we can arrange a quick replacement or refund."
+  },
+  {
+    "category": "negative_review",
+    "instruction": "Respond to retail support customer review: Good story- Poor writing - Very simplistic writing style- he said, she said, then he said, then she said. This reads like a first attempt, not like a book written by a seasoned aut",
+    "response": "We sincerely apologize for your experience. Please contact RetailMind Support so we can arrange a quick replacement or refund."
+  },
+  {
+    "category": "negative_review",
+    "instruction": "Respond to retail support customer review: Not for iBook G4 - Be careful. The box packing for this says it works with a PowerBook G4 or an iBook G3. It will not work for a iBook G4. The Amazon product page does not make tha",
+    "response": "We sincerely apologize for your experience. Please contact RetailMind Support so we can arrange a quick replacement or refund."
+  },
+  {
+    "category": "negative_review",
+    "instruction": "Respond to retail support customer review: BEWARE!! - Bought this camera for Christmas. Had her open it first so she could film the nights party & NO TAPES ARE INCLUDED! Of course all stores are closed Christmas day so the ",
+    "response": "We sincerely apologize for your experience. Please contact RetailMind Support so we can arrange a quick replacement or refund."
+  },
+  {
+    "category": "negative_review",
+    "instruction": "Respond to retail support customer review: No Canadians allowed... WTF! - Copyright restrictions make it so I cannot get this classic on my kindle... Its a kindle, I should be able to get any book in any language sent to me",
+    "response": "We sincerely apologize for your experience. Please contact RetailMind Support so we can arrange a quick replacement or refund."
+  },
+  {
+    "category": "negative_review",
+    "instruction": "Respond to retail support customer review: There are far better tapes out there... - If you are looking for a tape to dance \"with\", this isn't it.It's more like a documentary on dance.",
+    "response": "We sincerely apologize for your experience. Please contact RetailMind Support so we can arrange a quick replacement or refund."
+  },
+  {
+    "category": "negative_review",
+    "instruction": "Respond to retail support customer review: The worst book in the history of literature. - The time spent on reading this book could have been spent on someting worth while and interesting such as watching the grass grow, or",
+    "response": "We sincerely apologize for your experience. Please contact RetailMind Support so we can arrange a quick replacement or refund."
+  },
+  {
+    "category": "negative_review",
+    "instruction": "Respond to retail support customer review: Just as trashy as garbage music comes... - I listen to every kind of music in existence, and I always give everything a chance. But now I'm permanently going to start ignoring ever",
+    "response": "We sincerely apologize for your experience. Please contact RetailMind Support so we can arrange a quick replacement or refund."
+  },
+  {
+    "category": "negative_review",
+    "instruction": "Respond to retail support customer review: Elementary Differential Equations - [..]Let me warn all potential customers that this book is all about quantity of material instead of quality. While the book does cover such adva",
+    "response": "We sincerely apologize for your experience. Please contact RetailMind Support so we can arrange a quick replacement or refund."
+  },
+  {
+    "category": "negative_review",
+    "instruction": "Respond to retail support customer review: A Question - Can someone please tell me how she managed to be signed by A!!!!record label, let alone one capable of putting her music (if that's what you call it) into the airwaves",
+    "response": "We sincerely apologize for your experience. Please contact RetailMind Support so we can arrange a quick replacement or refund."
+  },
+  {
+    "category": "negative_review",
+    "instruction": "Respond to retail support customer review: No go - I did not like this one. It is a bit large and it has a plastic, rubbery smell that never goes away. It's also slightly loud. I have had similar toys before and I like this",
+    "response": "We sincerely apologize for your experience. Please contact RetailMind Support so we can arrange a quick replacement or refund."
+  },
+  {
+    "category": "negative_review",
+    "instruction": "Respond to retail support customer review: Not worth the price... - I bought this to slim down my tummy under a bridesmaid dress. First, it smelled horrific and still stunk like rubber after washing. Second, it did almost n",
+    "response": "We sincerely apologize for your experience. Please contact RetailMind Support so we can arrange a quick replacement or refund."
+  },
+  {
+    "category": "negative_review",
+    "instruction": "Respond to retail support customer review: Very poor quality. - The screen arrived in a cardboard box that was pretty beat up. The screen itself is very lightweight, very cheesy looking. The \"finish\" was worn across the ent",
+    "response": "We sincerely apologize for your experience. Please contact RetailMind Support so we can arrange a quick replacement or refund."
+  },
+  {
+    "category": "negative_review",
+    "instruction": "Respond to retail support customer review: A good story but not great - I love Dean Koontz. This was not my favorite. In fact I was rather unhappy with the whole book. Now don't get me wrong he is a great writer but this bo",
+    "response": "We sincerely apologize for your experience. Please contact RetailMind Support so we can arrange a quick replacement or refund."
+  },
+  {
+    "category": "negative_review",
+    "instruction": "Respond to retail support customer review: What About the Rest of US? - I gave this book one star because the author, in the beginning of the book, gives me useful information about the signs of having a gifted child. That ",
+    "response": "We sincerely apologize for your experience. Please contact RetailMind Support so we can arrange a quick replacement or refund."
+  },
+  {
+    "category": "negative_review",
+    "instruction": "Respond to retail support customer review: Just Okay - This book is 'just okay.' I came away from reading the book not knowing too much about the Amish. Sue prefers to keep most of the information to herself. She does, howe",
+    "response": "We sincerely apologize for your experience. Please contact RetailMind Support so we can arrange a quick replacement or refund."
+  },
+  {
+    "category": "negative_review",
+    "instruction": "Respond to retail support customer review: Good idea, needs LOTS of work - The set up is real easy, the site is too flashy (no pun intended) and the play lists are never updated. I have NO idea what the other people who giv",
+    "response": "We sincerely apologize for your experience. Please contact RetailMind Support so we can arrange a quick replacement or refund."
+  }
+]

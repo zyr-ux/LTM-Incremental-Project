@@ -1,8 +1,10 @@
 from pathlib import Path
+
 import numpy as np
 from PIL import Image
-from src.assistant_service import RetailAssistantModule
+
 import src.catalog_service as cs
+from src.assistant_service import RetailAssistantModule
 from src.catalog_service import search_catalog_by_image, search_catalog_by_text
 from src.multimodal_search import MultimodalCatalogSearch
 from src.tts_voice import VoiceSynthesizer

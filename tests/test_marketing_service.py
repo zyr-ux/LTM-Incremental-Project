@@ -1,4 +1,5 @@
 from pathlib import Path
+
 from src.marketing_diffusion import (
     BRAND_STYLE_PRESETS,
     DEFAULT_NEGATIVE_PROMPT,
@@ -6,9 +7,9 @@ from src.marketing_diffusion import (
 )
 from src.marketing_service import (
     MarketingCreativeService,
-    generate_marketing_image,
     load_prompt_library,
 )
+
 
 def test_prompt_template_builder():
     generator = MarketingImageGenerator(use_mock=True)

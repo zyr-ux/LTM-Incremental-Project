@@ -24,3 +24,4 @@ This index stores references and links to all per-day developer logs across the 
 - [Day 18](DAY_18_DEVLOG.md) $\rightarrow$ RAG foundations: product and policy chunking, sentence-transformer embeddings, and persistent FAISS semantic search
 - [Day 21](DAY_21_DEVLOG.md) $\rightarrow$ AI Agents: Tool Use for order status and inventory lookups, multi-tool routing, and RAG assistant integration
 - [Day 22](DAY_22_DEVLOG.md) $\rightarrow$ Multi-Agent Orchestration: LangGraph supervisor + specialised order, inventory, and support agents with shared state and hand-offs
+- [Day 23](DAY_23_DEVLOG.md) $\rightarrow$ Fine-tuning with LoRA: PEFT LoRA adapters on `t5-small` for retail support replies, API vs LoRA evaluation, and cost/quality routing

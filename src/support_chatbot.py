@@ -1,4 +1,4 @@
-from typing import Dict, List, Optional, Tuple
+
 from src.llm_client import LLMClient
 
 DEFAULT_POLICY_TEXT = """
@@ -25,20 +25,20 @@ Active Product Details:
 class SupportChatbot:
     def __init__(
         self,
-        llm_client: Optional[LLMClient] = None,
+        llm_client: LLMClient | None = None,
         policy_text: str = DEFAULT_POLICY_TEXT
     ):
         self.llm_client = llm_client or LLMClient()
         self.policy_text = policy_text.strip()
-        self.history: List[Dict[str, str]] = []
+        self.history: list[dict[str, str]] = []
 
     def clear_history(self):
         self.history = []
 
-    def get_history(self) -> List[Dict[str, str]]:
+    def get_history(self) -> list[dict[str, str]]:
         return list(self.history)
 
-    def _build_context_prompt(self, user_message: str, product_metadata: Optional[Dict] = None) -> Tuple[str, str]:
+    def _build_context_prompt(self, user_message: str, product_metadata: dict | None = None) -> tuple[str, str]:
         product_context = "No specific product selected."
         if bool(product_metadata):
             product_context = (
@@ -59,7 +59,7 @@ class SupportChatbot:
         user_prompt = "\n".join(history_lines) + "\nRetailMind Assistant:"
         return system_prompt, user_prompt
 
-    def reply(self, user_message: str, product_metadata: Optional[Dict] = None) -> str:
+    def reply(self, user_message: str, product_metadata: dict | None = None) -> str:
         clean_input = user_message.strip()
         if not clean_input:
             return "How can I help you today with your retail purchase or order?"

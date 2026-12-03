@@ -1,6 +1,7 @@
 from typing import Any
 
 from src.llm_client import LLMClient
+from src.lora_support_model import LoRASupportAssistant
 from src.multi_agent_orchestrator import MultiAgentOrchestrator
 from src.rag_assistant import RAGAssistant
 from src.review_summarizer import ReviewSummarizer
@@ -15,6 +16,7 @@ class RetailAssistantModule:
         tts: VoiceSynthesizer | None = None,
         chatbot: RAGAssistant | None = None,
         orchestrator: MultiAgentOrchestrator | None = None,
+        lora_assistant: LoRASupportAssistant | None = None,
     ):
         self.llm_client = llm_client or LLMClient()
         self.summarizer = summarizer or ReviewSummarizer()
@@ -23,6 +25,7 @@ class RetailAssistantModule:
             rag_assistant=self.chatbot, llm_client=self.llm_client
         )
         self.tts = tts or VoiceSynthesizer()
+        self.lora_assistant = lora_assistant or LoRASupportAssistant()
 
     def summarize_reviews(self, product_name: str, reviews: list[str]) -> dict:
         return self.summarizer.summarize_product_reviews(product_name=product_name, reviews=reviews)
@@ -57,6 +60,14 @@ class RetailAssistantModule:
     def reset_chat(self):
         self.chatbot.clear_history()
 
+    def draft_support_reply(self, customer_message: str, use_lora: bool = True) -> dict[str, Any]:
+        lora_ready = self.lora_assistant.model is not None or self.lora_assistant.load_adapters()
+        if use_lora and lora_ready:
+            reply = self.lora_assistant.generate_reply(customer_message)
+            return {"response": reply, "model_used": "lora_t5_small"}
+        reply = self.llm_client.generate(customer_message)
+        return {"response": reply, "model_used": "api_fallback"}
+
 _default_assistant: RetailAssistantModule | None = None
 
 def get_assistant() -> RetailAssistantModule:
@@ -86,3 +97,8 @@ def chat_with_assistant(
 def speak_assistant_reply(text: str, output_path: str | None = None) -> dict[str, Any]:
     assistant = get_assistant()
     return assistant.speak_reply(text=text, output_path=output_path)
+
+
+def draft_support_reply(customer_message: str, use_lora: bool = True) -> dict[str, Any]:
+    assistant = get_assistant()
+    return assistant.draft_support_reply(customer_message, use_lora=use_lora)

@@ -1,7 +1,8 @@
 import hashlib
 import wave
 from pathlib import Path
-from typing import Any, Dict, Optional, cast
+from typing import Any, cast
+
 import numpy as np
 
 try:
@@ -59,7 +60,7 @@ class VoiceSynthesizer:
         except Exception:
             self.tts_pipeline = None
 
-    def speak(self, text: str, output_path: Optional[str] = None) -> Dict[str, Any]:
+    def speak(self, text: str, output_path: str | None = None) -> dict[str, Any]:
         clean_text = text.strip()
         if not clean_text:
             raise ValueError("Text for speech synthesis cannot be empty.")

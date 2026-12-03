@@ -1,18 +1,22 @@
 # Comparing Various Models
 
-from pathlib import Path
 import joblib
-
-from sklearn.pipeline import Pipeline
-from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import (
+    accuracy_score,
+    f1_score,
+    precision_score,
+    recall_score,
+    roc_auc_score,
+)
+from sklearn.pipeline import Pipeline
 from sklearn.svm import SVC
-from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, roc_auc_score
+from sklearn.tree import DecisionTreeClassifier
 
 from src.preprocessing import (
-    get_train_test_data,
-    get_preprocessor,
     BASE_DIR,
+    get_preprocessor,
+    get_train_test_data,
 )
 
 CHAMPION_MODEL_PATH = BASE_DIR / "models" / "churn_pipeline_champion.joblib"

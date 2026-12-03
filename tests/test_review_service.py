@@ -1,5 +1,6 @@
 from src.review_service import ReviewSentimentService
 
+
 def test_sentiment_service():
     service = ReviewSentimentService()
 

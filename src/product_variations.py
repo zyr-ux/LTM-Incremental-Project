@@ -1,10 +1,8 @@
-import io
-from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any
+
 import numpy as np
-import pandas as pd
-from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 import torch
+from PIL import Image, ImageDraw, ImageFilter
 
 try:
     from diffusers import DPMSolverMultistepScheduler, StableDiffusionImg2ImgPipeline
@@ -28,7 +26,7 @@ class ProductVariationGenerator:
     def __init__(
         self,
         model_id: str = DEFAULT_MODEL_ID,
-        device: Optional[str] = None,
+        device: str | None = None,
         use_mock: bool = False
     ):
         self.model_id = model_id
@@ -56,7 +54,7 @@ class ProductVariationGenerator:
         strength: float = 0.55,
         guidance_scale: float = 7.5,
         num_inference_steps: int = 25,
-        seed: Optional[int] = 42
+        seed: int | None = 42
     ) -> Image.Image:
         init_resized = init_image.convert("RGB").resize((512, 512))
         if self.use_mock or not DIFFUSERS_AVAILABLE or self.device == "cpu":
@@ -87,9 +85,9 @@ class ProductVariationGenerator:
         self,
         init_image: Image.Image,
         prompt: str,
-        strengths: Optional[List[float]] = None,
+        strengths: list[float] | None = None,
         seed: int = 42
-    ) -> List[Dict[str, Any]]:
+    ) -> list[dict[str, Any]]:
         eval_strengths = strengths or [0.3, 0.55, 0.8]
         results = []
         for s in eval_strengths:
@@ -111,7 +109,7 @@ class ProductVariationGenerator:
         init_image: Image.Image,
         prompt: str,
         strength: float,
-        seed: Optional[int]
+        seed: int | None
     ) -> Image.Image:
         effective_seed = seed if seed is not None else 42
         rng = np.random.RandomState(effective_seed % (2**32 - 1))

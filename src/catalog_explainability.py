@@ -1,10 +1,10 @@
-from typing import Optional
 from pathlib import Path
-import numpy as np
+
 import cv2
-from PIL import Image
-import tensorflow as tf
 import keras
+import numpy as np
+import tensorflow as tf
+from PIL import Image
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 MODEL_PATH = ROOT_DIR / "models" / "product_catalog_transfer_v7.keras"
@@ -33,7 +33,7 @@ def _get_gradcam_submodels():
     return _gradcam_submodels
 
 # Compute Grad-CAM heatmap highlighting visual regions driving prediction
-def generate_gradcam(image_input, class_idx: Optional[int] = None) -> np.ndarray:
+def generate_gradcam(image_input, class_idx: int | None = None) -> np.ndarray:
     conv_model, head_model = _get_gradcam_submodels()
 
     if isinstance(image_input, (str, Path)):

@@ -2,11 +2,12 @@ import hashlib
 import io
 import json
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Union
+from typing import Any
+
 import numpy as np
 import pandas as pd
-from PIL import Image
 import torch
+from PIL import Image
 
 try:
     from transformers import CLIPModel, CLIPProcessor
@@ -32,7 +33,7 @@ def _normalize_vector(vector: np.ndarray) -> np.ndarray:
     return vec / norm
 
 
-def _load_pil_image(image_input: Union[str, Path, bytes, Image.Image]) -> Image.Image:
+def _load_pil_image(image_input: str | Path | bytes | Image.Image) -> Image.Image:
     if isinstance(image_input, Image.Image):
         return image_input.convert("RGB")
     if isinstance(image_input, (str, Path)):
@@ -67,8 +68,8 @@ class MultimodalCatalogSearch:
     def __init__(
         self,
         model_id: str = DEFAULT_CLIP_MODEL,
-        embeddings_path: Optional[Path] = None,
-        metadata_path: Optional[Path] = None,
+        embeddings_path: Path | None = None,
+        metadata_path: Path | None = None,
         use_mock: bool = False,
     ):
         self.model_id = model_id
@@ -77,8 +78,8 @@ class MultimodalCatalogSearch:
         self.use_mock = use_mock
         self.model: Any = None
         self.processor: Any = None
-        self.embeddings: Optional[np.ndarray] = None
-        self.metadata: List[Dict[str, Any]] = []
+        self.embeddings: np.ndarray | None = None
+        self.metadata: list[dict[str, Any]] = []
 
     def _load_model(self) -> None:
         if self.model is not None or self.use_mock or not CLIP_AVAILABLE:
@@ -107,7 +108,7 @@ class MultimodalCatalogSearch:
 
         return _mock_text_embedding(clean_text)
 
-    def embed_image(self, image_input: Union[str, Path, bytes, Image.Image]) -> np.ndarray:
+    def embed_image(self, image_input: str | Path | bytes | Image.Image) -> np.ndarray:
         image = _load_pil_image(image_input)
         self._load_model()
         if self.model is not None and self.processor is not None and not self.use_mock:
@@ -118,12 +119,12 @@ class MultimodalCatalogSearch:
 
         return _mock_image_embedding(image)
 
-    def build_index(self, products: List[Dict[str, Any]], save: bool = True) -> int:
+    def build_index(self, products: list[dict[str, Any]], save: bool = True) -> int:
         if not products:
             raise ValueError("Product list cannot be empty.")
 
-        vectors: List[np.ndarray] = []
-        clean_metadata: List[Dict[str, Any]] = []
+        vectors: list[np.ndarray] = []
+        clean_metadata: list[dict[str, Any]] = []
 
         for item in products:
             name = str(item.get("productDisplayName", "Unknown Product"))
@@ -157,7 +158,7 @@ class MultimodalCatalogSearch:
 
     def build_index_from_parquet(
         self,
-        parquet_path: Optional[Path] = None,
+        parquet_path: Path | None = None,
         limit: int = 200,
         save: bool = True,
     ) -> int:
@@ -166,7 +167,7 @@ class MultimodalCatalogSearch:
             raise FileNotFoundError(f"Catalog parquet not found: {source_path}")
 
         df = pd.read_parquet(source_path).head(limit)
-        products: List[Dict[str, Any]] = []
+        products: list[dict[str, Any]] = []
         for _, row in df.iterrows():
             img_field = row.get("image")
             img_bytes = img_field.get("bytes") if isinstance(img_field, dict) else img_field
@@ -198,7 +199,7 @@ class MultimodalCatalogSearch:
             self.metadata = json.load(f)
         return True
 
-    def _cosine_search(self, query_vec: np.ndarray, top_k: int) -> List[Dict[str, Any]]:
+    def _cosine_search(self, query_vec: np.ndarray, top_k: int) -> list[dict[str, Any]]:
         if self.embeddings is None or not self.metadata:
             if not self.load_index():
                 raise ValueError("Catalog index is empty. Build or load an index first.")
@@ -208,21 +209,21 @@ class MultimodalCatalogSearch:
         k = min(max(top_k, 1), len(self.metadata))
         top_indices = np.argsort(scores)[::-1][:k]
 
-        results: List[Dict[str, Any]] = []
+        results: list[dict[str, Any]] = []
         for idx in top_indices:
             item = dict(self.metadata[int(idx)])
             item["score"] = round(float(scores[int(idx)]), 4)
             results.append(item)
         return results
 
-    def search_by_text(self, query: str, top_k: int = 5) -> List[Dict[str, Any]]:
+    def search_by_text(self, query: str, top_k: int = 5) -> list[dict[str, Any]]:
         query_vec = self.embed_text(query)
         return self._cosine_search(query_vec, top_k=top_k)
 
     def search_by_image(
         self,
-        image_input: Union[str, Path, bytes, Image.Image],
+        image_input: str | Path | bytes | Image.Image,
         top_k: int = 5,
-    ) -> List[Dict[str, Any]]:
+    ) -> list[dict[str, Any]]:
         query_vec = self.embed_image(image_input)
         return self._cosine_search(query_vec, top_k=top_k)

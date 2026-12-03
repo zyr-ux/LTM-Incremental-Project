@@ -1,10 +1,11 @@
-import sys
-from pathlib import Path
 import json
-from typing import Any, Dict, List, Optional
+from pathlib import Path
+from typing import Any
+
 import keras
 import numpy as np
 from PIL import Image
+
 from src.multimodal_search import MultimodalCatalogSearch
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -25,7 +26,7 @@ def get_model_and_classes():
             _classes = {int(k): v for k, v in json.load(f).items()}
     return _model, _classes
 
-def classify_product_image(image_input) -> Dict[str, Any]:
+def classify_product_image(image_input) -> dict[str, Any]:
     model, classes = get_model_and_classes()
 
     if isinstance(image_input, (str, Path)):
@@ -55,7 +56,7 @@ def classify_product_image(image_input) -> Dict[str, Any]:
     }
 
 
-_multimodal_search: Optional[MultimodalCatalogSearch] = None
+_multimodal_search: MultimodalCatalogSearch | None = None
 
 
 def get_multimodal_search() -> MultimodalCatalogSearch:
@@ -67,12 +68,12 @@ def get_multimodal_search() -> MultimodalCatalogSearch:
     return _multimodal_search
 
 
-def search_catalog_by_text(query: str, top_k: int = 5) -> List[Dict[str, Any]]:
+def search_catalog_by_text(query: str, top_k: int = 5) -> list[dict[str, Any]]:
     searcher = get_multimodal_search()
     return searcher.search_by_text(query=query, top_k=top_k)
 
 
-def search_catalog_by_image(image_input: Any, top_k: int = 5) -> List[Dict[str, Any]]:
+def search_catalog_by_image(image_input: Any, top_k: int = 5) -> list[dict[str, Any]]:
     searcher = get_multimodal_search()
     return searcher.search_by_image(image_input=image_input, top_k=top_k)
 

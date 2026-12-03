@@ -1,9 +1,10 @@
 import os
-from typing import Dict, List, Optional
+
 import httpx
 
+
 class LLMClient:
-    def __init__(self, provider: str = "openai", api_key: Optional[str] = None):
+    def __init__(self, provider: str = "openai", api_key: str | None = None):
         self.provider = provider.lower()
         if self.provider == "anthropic":
             self.api_key = api_key or os.getenv("ANTHROPIC_API_KEY", "")
@@ -13,7 +14,7 @@ class LLMClient:
     def is_configured(self) -> bool:
         return bool(self.api_key and self.api_key.strip())
 
-    def generate(self, prompt: str, system_prompt: Optional[str] = None, max_tokens: int = 250) -> str:
+    def generate(self, prompt: str, system_prompt: str | None = None, max_tokens: int = 250) -> str:
         if not self.is_configured():
             return self._fallback_rule_generation(prompt, system_prompt)
         try:
@@ -23,7 +24,7 @@ class LLMClient:
         except Exception:
             return self._fallback_rule_generation(prompt, system_prompt)
 
-    def _call_openai(self, prompt: str, system_prompt: Optional[str], max_tokens: int) -> str:
+    def _call_openai(self, prompt: str, system_prompt: str | None, max_tokens: int) -> str:
         url = "https://api.openai.com/v1/chat/completions"
         headers = {
             "Authorization": f"Bearer {self.api_key}",
@@ -48,7 +49,7 @@ class LLMClient:
             content: str = str(raw_content)
             return content.strip()
 
-    def _call_anthropic(self, prompt: str, system_prompt: Optional[str], max_tokens: int) -> str:
+    def _call_anthropic(self, prompt: str, system_prompt: str | None, max_tokens: int) -> str:
         url = "https://api.anthropic.com/v1/messages"
         headers = {
             "x-api-key": self.api_key,
@@ -71,7 +72,7 @@ class LLMClient:
             content: str = str(raw_content)
             return content.strip()
 
-    def _fallback_rule_generation(self, prompt: str, system_prompt: Optional[str]) -> str:
+    def _fallback_rule_generation(self, prompt: str, system_prompt: str | None) -> str:
         lowered = prompt.lower()
         if "return" in lowered or "refund" in lowered:
             return "RetailMind Support: Our policy allows hassle-free returns within 30 days of delivery. Once received, refunds are processed within 3-5 business days."

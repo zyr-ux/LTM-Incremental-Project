@@ -1,19 +1,17 @@
 import json
-import os
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any
+
 from PIL import Image
+
 from src.marketing_diffusion import (
-    BRAND_STYLE_PRESETS,
     DEFAULT_NEGATIVE_PROMPT,
     MarketingImageGenerator,
 )
 from src.product_variations import (
-    VARIATION_STYLES,
     ProductVariationGenerator,
 )
 from src.promo_video_generator import (
-    build_promo_video,
     generate_product_promo_clip,
 )
 
@@ -59,21 +57,21 @@ DEFAULT_CAMPAIGN_PROMPTS = [
     }
 ]
 
-def load_prompt_library() -> List[Dict]:
+def load_prompt_library() -> list[dict]:
     if PROMPT_LIBRARY_PATH.exists():
         with open(PROMPT_LIBRARY_PATH, "r") as f:
             return json.load(f)
     return DEFAULT_CAMPAIGN_PROMPTS
 
-def save_prompt_library(prompts: List[Dict]):
+def save_prompt_library(prompts: list[dict]):
     with open(PROMPT_LIBRARY_PATH, "w") as f:
         json.dump(prompts, f, indent=2)
 
 class MarketingCreativeService:
     def __init__(
         self,
-        generator: Optional[MarketingImageGenerator] = None,
-        variation_generator: Optional[ProductVariationGenerator] = None
+        generator: MarketingImageGenerator | None = None,
+        variation_generator: ProductVariationGenerator | None = None
     ):
         self.generator = generator or MarketingImageGenerator()
         self.variation_generator = variation_generator or ProductVariationGenerator()
@@ -84,9 +82,9 @@ class MarketingCreativeService:
         self,
         init_image: Image.Image,
         prompt: str,
-        strengths: Optional[List[float]] = None,
+        strengths: list[float] | None = None,
         seed: int = 42
-    ) -> List[Dict[str, Any]]:
+    ) -> list[dict[str, Any]]:
         return self.variation_generator.sweep_variation_strengths(
             init_image=init_image,
             prompt=prompt,
@@ -97,10 +95,10 @@ class MarketingCreativeService:
     def create_promo_clip(
         self,
         base_image: Image.Image,
-        variation_images: List[Image.Image],
+        variation_images: list[Image.Image],
         output_path: str = "data/processed/marketing_assets/promo_clip.mp4",
         fps: int = 10
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         return generate_product_promo_clip(
             base_image=base_image,
             variation_images=variation_images,
@@ -113,11 +111,11 @@ class MarketingCreativeService:
         product_name: str,
         category: str,
         style_preset: str = "studio_minimalist",
-        setting_context: Optional[str] = None,
+        setting_context: str | None = None,
         seed: int = 42,
         guidance_scale: float = 7.5,
-        save_path: Optional[str] = None
-    ) -> Dict:
+        save_path: str | None = None
+    ) -> dict:
         prompt = self.generator.build_prompt(
             product_name=product_name,
             category=category,
@@ -151,7 +149,7 @@ class MarketingCreativeService:
         self,
         output_dir: str = "data/processed/marketing_assets",
         max_items: int = 4
-    ) -> List[Dict]:
+    ) -> list[dict]:
         prompts = load_prompt_library()[:max_items]
         out_path = Path(output_dir)
         out_path.mkdir(parents=True, exist_ok=True)
@@ -170,7 +168,7 @@ class MarketingCreativeService:
             results.append(res)
         return results
 
-_default_service: Optional[MarketingCreativeService] = None
+_default_service: MarketingCreativeService | None = None
 
 def get_marketing_service() -> MarketingCreativeService:
     global _default_service
@@ -182,10 +180,10 @@ def generate_marketing_image(
     product_name: str,
     category: str,
     style_preset: str = "studio_minimalist",
-    setting_context: Optional[str] = None,
+    setting_context: str | None = None,
     seed: int = 42,
-    save_path: Optional[str] = None
-) -> Dict:
+    save_path: str | None = None
+) -> dict:
     service = get_marketing_service()
     return service.create_product_marketing_asset(
         product_name=product_name,

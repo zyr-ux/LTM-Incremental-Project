@@ -1,15 +1,22 @@
 import json
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Any, Dict, List, Sequence, Tuple
+from typing import Any
+
 import joblib
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import torch
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import accuracy_score, classification_report, confusion_matrix, f1_score
+from sklearn.metrics import (
+    accuracy_score,
+    classification_report,
+    confusion_matrix,
+    f1_score,
+)
 from sklearn.model_selection import train_test_split
-import torch
 from transformers import AutoModel, AutoTokenizer
 
 MODEL_NAME = "distilbert-base-uncased"
@@ -17,7 +24,7 @@ MAX_LENGTH = 96
 BATCH_SIZE = 64
 RANDOM_STATE = 42
 
-def load_reviews_dataset(sample_size: int = 2000) -> Tuple[List[str], List[str], np.ndarray, np.ndarray]:
+def load_reviews_dataset(sample_size: int = 2000) -> tuple[list[str], list[str], np.ndarray, np.ndarray]:
     data_path = Path("data/processed/reviews_sentiment_sample.parquet")
     df = pd.read_parquet(data_path)
     pos_df = df[df["label"] == 1].head(sample_size // 2)
@@ -58,8 +65,8 @@ def extract_bert_embeddings(
 def evaluate_predictions(
     y_true: np.ndarray,
     y_pred: np.ndarray,
-    target_names: List[str]
-) -> Dict[str, Any]:
+    target_names: list[str]
+) -> dict[str, Any]:
     acc = accuracy_score(y_true, y_pred)
     f1_macro = f1_score(y_true, y_pred, average="macro")
     f1_weighted = f1_score(y_true, y_pred, average="weighted")
@@ -71,7 +78,7 @@ def evaluate_predictions(
         "report": report
     }
 
-def generate_ticket_dataset(size_per_category: int = 300) -> Tuple[List[str], List[str], np.ndarray, np.ndarray, List[str]]:
+def generate_ticket_dataset(size_per_category: int = 300) -> tuple[list[str], list[str], np.ndarray, np.ndarray, list[str]]:
     categories = ["Delivery & Tracking", "Refund & Billing", "Product Quality & Defect", "Account & Security"]
     templates = {
         "Delivery & Tracking": [
@@ -123,10 +130,10 @@ def generate_ticket_dataset(size_per_category: int = 300) -> Tuple[List[str], Li
 def plot_confusion_matrices(
     y_sentiment_true: np.ndarray,
     y_sentiment_pred: np.ndarray,
-    sentiment_classes: List[str],
+    sentiment_classes: list[str],
     y_ticket_true: np.ndarray,
     y_ticket_pred: np.ndarray,
-    ticket_classes: List[str],
+    ticket_classes: list[str],
     output_path: Path
 ) -> None:
     fig, axes = plt.subplots(1, 2, figsize=(14, 5))

@@ -1,6 +1,6 @@
 import json
 from pathlib import Path
-from typing import Dict, List, Union
+
 import joblib
 import numpy as np
 import torch
@@ -34,7 +34,7 @@ def _load_text_intelligence_resources():
         _ticket_head = joblib.load(TICKET_HEAD_PATH)
     return _tokenizer, _backbone, _sentiment_head, _ticket_head, _metadata
 
-def _embed_text_batch(texts: List[str]) -> np.ndarray:
+def _embed_text_batch(texts: list[str]) -> np.ndarray:
     tokenizer, backbone, _, _, metadata = _load_text_intelligence_resources()
     max_length = metadata.get("max_length", 96)
     inputs = tokenizer(
@@ -49,7 +49,7 @@ def _embed_text_batch(texts: List[str]) -> np.ndarray:
         cls_embeddings = outputs.last_hidden_state[:, 0, :].cpu().numpy()
     return cls_embeddings
 
-def analyze_review_sentiment(review_input: Union[str, List[str]]) -> Union[Dict, List[Dict]]:
+def analyze_review_sentiment(review_input: str | list[str]) -> dict | list[dict]:
     single_input = isinstance(review_input, str)
     texts = [review_input] if single_input else list(review_input)
     _, _, sentiment_head, _, metadata = _load_text_intelligence_resources()
@@ -68,7 +68,7 @@ def analyze_review_sentiment(review_input: Union[str, List[str]]) -> Union[Dict,
     ]
     return results[0] if single_input else results
 
-def route_support_ticket(ticket_input: Union[str, List[str]]) -> Union[Dict, List[Dict]]:
+def route_support_ticket(ticket_input: str | list[str]) -> dict | list[dict]:
     single_input = isinstance(ticket_input, str)
     texts = [ticket_input] if single_input else list(ticket_input)
     _, _, _, ticket_head, metadata = _load_text_intelligence_resources()

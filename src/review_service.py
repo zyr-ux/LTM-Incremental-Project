@@ -1,7 +1,8 @@
-import re
 import json
+import re
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any
+
 import joblib
 import nltk
 from nltk.corpus import stopwords
@@ -38,7 +39,7 @@ class ReviewSentimentService:
         assert isinstance(result_str, str)
         return result_str
 
-    def analyze_review(self, review_text: str) -> Dict[str, Any]:
+    def analyze_review(self, review_text: str) -> dict[str, Any]:
         cleaned = self.clean_text(review_text)
         features = self.vectorizer.transform([cleaned])
         pred_label = int(self.model.predict(features)[0])

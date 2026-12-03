@@ -1,20 +1,19 @@
-import sys
-from pathlib import Path
-from typing_extensions import override
-import os
 import io
 import json
-import numpy as np
-import pandas as pd
-import pyarrow.parquet as pq
-from PIL import Image
-import matplotlib.pyplot as plt
+import os
+import sys
+from pathlib import Path
+from typing import override
 
-import tensorflow as tf
 import keras
+import matplotlib.pyplot as plt
+import numpy as np
+import pyarrow.parquet as pq
+import tensorflow as tf
 from keras import layers
+from PIL import Image
+from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
 from sklearn.model_selection import train_test_split
-from sklearn.metrics import classification_report, confusion_matrix, accuracy_score
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:

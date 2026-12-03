@@ -1,0 +1,19 @@
+{
+  "eval_samples": 8,
+  "lora_model": {
+    "base_model": "t5-small",
+    "avg_tone_score": 1.0,
+    "avg_accuracy_score": 0.375,
+    "avg_latency_ms": 347.21,
+    "estimated_cost_per_1k_usd": 0.0
+  },
+  "api_model": {
+    "provider": "openai",
+    "api_configured": false,
+    "avg_tone_score": 1.0,
+    "avg_accuracy_score": 0.625,
+    "avg_latency_ms": 0.01,
+    "estimated_cost_per_1k_usd": 0.0
+  },
+  "routing_decision": "Use LoRA-tuned t5-small for high-volume standard FAQ, returns, and review responses; route complex multi-order or policy edge cases to RAG + API LLM."
+}
