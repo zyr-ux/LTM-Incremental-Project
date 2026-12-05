@@ -121,6 +121,13 @@ RetailMind AI is an end-to-end retail AI platform built incrementally across 35 
 - **Evaluation & Trade-Off**: `docs/day23_lora_vs_api_evaluation.png` and `models/day23_lora_eval_metrics.json` compare the local LoRA model (1.00 brand tone, 0.375 intent accuracy, \$0.00/1k API cost) against the API/fallback baseline (1.00 brand tone, 0.625 intent accuracy), routing standard FAQs/review replies to LoRA and complex cases to RAG + API LLM.
 - **Service Integration & Tests**: Wired `draft_support_reply` into `src/assistant_service.py` and verified with `tests/test_lora_support_model.py` (5 tests).
 
+### 16. Prompt Engineering & LLM Eval (Day 24)
+- **Core Libraries**: `langchain-core`
+- **Versioned Prompt Templates**: `src/prompt_templates.py` extracts inline prompt strings into `PROMPT_VERSIONS` (`v1` baseline support, `v2` structured grounded support) and wires `ACTIVE_PROMPT_VERSION` into `RAGAssistant` (`src/rag_assistant.py`).
+- **Curated Prompt Eval Set**: `data/processed/prompt_eval_set.json` defines 5 test cases with `expected_keywords`, `max_sentences`, and `must_be_grounded`.
+- **Evaluation, A/B Testing & Gate**: `src/prompt_eval.py` implements `score_response`, `evaluate_prompt_version`, `run_ab_test` (saving evidence to `data/processed/prompt_ab_results.json`), and `check_prompt_gate`.
+- **Tests**: `tests/test_prompt_eval.py`.
+
 ---
 
 ## 📊 Model Evaluation & Benchmarking

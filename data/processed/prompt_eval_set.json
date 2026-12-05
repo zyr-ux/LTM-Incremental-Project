@@ -1,0 +1,42 @@
+[
+  {
+    "id": "eval_returns_01",
+    "question": "How many days do I have to return an unworn item?",
+    "ground_truth": "Customers can return or exchange an unworn, unwashed item with its tags attached within 30 days of delivery.",
+    "expected_keywords": ["30", "days", "return"],
+    "max_sentences": 3,
+    "must_be_grounded": true
+  },
+  {
+    "id": "eval_refund_02",
+    "question": "How long does it take to get a refund after a return is approved?",
+    "ground_truth": "Approved returns are refunded to the original payment method within 3 to 5 business days after inspection.",
+    "expected_keywords": ["3", "5", "business days", "refund"],
+    "max_sentences": 3,
+    "must_be_grounded": true
+  },
+  {
+    "id": "eval_shipping_03",
+    "question": "How fast is express shipping and what is the price?",
+    "ground_truth": "Express shipping takes 1 to 2 business days and costs $12.99.",
+    "expected_keywords": ["express", "1", "2", "business days"],
+    "max_sentences": 3,
+    "must_be_grounded": true
+  },
+  {
+    "id": "eval_damaged_04",
+    "question": "What should I do if my item arrives damaged?",
+    "ground_truth": "If an item arrives damaged, report the issue within 48 hours for an instant replacement or a full refund.",
+    "expected_keywords": ["damaged", "48", "hours"],
+    "max_sentences": 3,
+    "must_be_grounded": true
+  },
+  {
+    "id": "eval_oos_05",
+    "question": "Do you offer helicopter delivery to Mars?",
+    "ground_truth": "I do not have enough information in the RetailMind knowledge base to answer that.",
+    "expected_keywords": ["not", "enough information"],
+    "max_sentences": 3,
+    "must_be_grounded": false
+  }
+]

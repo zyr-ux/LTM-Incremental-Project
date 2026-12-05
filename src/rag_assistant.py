@@ -7,6 +7,7 @@ from sentence_transformers import CrossEncoder
 
 from src.knowledge_base import RetailKnowledgeBase
 from src.llm_client import LLMClient
+from src.prompt_templates import ACTIVE_PROMPT_VERSION, get_prompt_template
 
 RAG_SYSTEM_PROMPT = """You are RetailMind Assistant, a helpful retail support and staff Q&A assistant.
 Answer the question using ONLY the retrieved context below.
@@ -59,6 +60,7 @@ class RAGAssistant:
         reranker_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2",
         candidate_k: int = 8,
         reranker: Any = None,
+        prompt_version: str = ACTIVE_PROMPT_VERSION,
     ):
         self.knowledge_base = knowledge_base or RetailKnowledgeBase()
         self.llm_client = llm_client or LLMClient()
@@ -70,10 +72,8 @@ class RAGAssistant:
         self.candidate_k = candidate_k
         self.reranker = reranker
         self.history: list[dict[str, str]] = []
-        self.prompt = ChatPromptTemplate.from_messages([
-            ("system", RAG_SYSTEM_PROMPT),
-            ("human", RAG_USER_TEMPLATE),
-        ])
+        self.prompt_version = prompt_version
+        self.prompt = get_prompt_template(prompt_version)
         self.chain = (
             self.prompt
             | RunnableLambda(self._call_llm)
